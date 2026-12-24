@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:37:21.844Z",
+  "generatedAt": "2026-12-24T23:55:30.344Z",
   "notice": "제목·발행일·매체명·짧은 발췌·원문 링크만 공개 피드에서 수집합니다. 기사 전문은 저장하거나 복제하지 않습니다.",
   "sources": [
     {
@@ -40,6 +40,54 @@
   ],
   "items": [
     {
+      "id": "designboom-6cda6180be9f",
+      "title": "TOP 10 public spaces of 2026",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/architecture/top-10-public-spaces-2026/",
+      "publishedAt": "2026-12-24T21:35:27.000Z",
+      "date": "2026.12.25",
+      "category": "ESSAY",
+      "excerpt": "a walkable opera house rooftop, a clamshell library, and frank gehry’s monumental guggenheim are among our favorite public spaces of 2026.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-1d7c3483592d",
+      "title": "Dado Castello Branco creates \"shared center for everyday life\" in São Paulo house",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/",
+      "publishedAt": "2026-12-24T18:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "MATERIAL",
+      "excerpt": "Dado Castello Branco designed a São Paulo home with warm, natural materials like brick, marble and wood to foster a sense of togetherness.",
+      "tags": []
+    },
+    {
+      "id": "archdaily-66dacfe10bf4",
+      "title": "IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190869/ibsp-ii-house-ignacio-rojas-hirigoyen-arquitectos-plus-leonardo-guzman-valencia",
+      "publishedAt": "2026-12-24T15:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "TIDE",
+      "excerpt": "IBSP II is a residence built in Matanzas, facing the Pacific Ocean, on a slope of nearly 45° exposed to coastal wind, salinity, and solar radiation. Its form responds precisely to…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-9419b0fd2f84",
+      "title": "Earth House / Gávea Arquitetos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190330/earth-house-gavea-arquitetos",
+      "publishedAt": "2026-12-24T13:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "MATERIAL",
+      "excerpt": "The project arises from the need to rebuild from the ashes of a house destroyed by fire. In reclaiming this memory, the new proposal carries a poetic yet technical dimension: an…",
+      "tags": []
+    },
+    {
       "id": "designboom-4d3c23316acf",
       "title": "lee jimin stitches memories of food, family and hospitality into delicate sculptures",
       "source": "designboom",
@@ -61,6 +109,18 @@
       "date": "2026.12.24",
       "category": "MATERIAL",
       "excerpt": "More than 2,000 solar panels are layered across the exterior of Sun Rock, a self-sustaining office and maintenance building that Dutch studio MVRDV has completed in Taichung…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-16476eefcfcd",
+      "title": "King’s Gate Caernarfon Castle / Buttress",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1005214/kings-gate-caernarfon-castle-buttress",
+      "publishedAt": "2026-12-24T10:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "Buttress has completed work on the three-year-long program of conservation and enhancement works at Caernarfon Castle for Cadw. The principal gatehouse, King's Gate, will now…",
       "tags": []
     },
     {
@@ -112,18 +172,6 @@
       "tags": []
     },
     {
-      "id": "archdaily-aed23501a79b",
-      "title": "Barcelona’s New Waterfront Venue and Istanbul’s Upcoming Museum: This Week’s Review",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190788/barcelonas-new-waterfront-venue-and-istanbuls-upcoming-museum-this-weeks-review",
-      "publishedAt": "2026-12-24T06:30:00.000Z",
-      "date": "2026.12.24",
-      "category": "TIDE",
-      "excerpt": "Architecture is increasingly shaped by the ways buildings negotiate their relationship with the public realm, whether through the transformation of existing urban infrastructure…",
-      "tags": []
-    },
-    {
       "id": "dezeen-26661170f4cc",
       "title": "NoMad Singapore targets lifestyle travellers with art-filled interiors",
       "source": "Dezeen",
@@ -133,30 +181,6 @@
       "date": "2026.12.24",
       "category": "ESSAY",
       "excerpt": "The NoMad hotel chain has opened its first property in Singapore, featuring architecture by WOHA and interiors by Kevin Klein Design.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-687b7f3cf620",
-      "title": "Delft Student Rowing Association Laga | Circular clubhouse / de Architekten Cie",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190394/delft-student-rowing-association-laga-circular-clubhouse-de-architekten-cie",
-      "publishedAt": "2026-12-24T06:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "MATERIAL",
-      "excerpt": "Delftsche Studenten RoeiVereeniging Laga is one of the oldest and most prominent rowing clubs in the Netherlands. With a growing membership and a strong sporting tradition, the…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-ede09d06d263",
-      "title": "From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change",
-      "publishedAt": "2026-12-24T05:30:00.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "From building codes to mobility restrictions and new diplomatic roles within city governments, climate policy is increasingly being shaped at the local level through a widening…",
       "tags": []
     },
     {
@@ -184,18 +208,6 @@
       "tags": []
     },
     {
-      "id": "dezeen-5169693f9aff",
-      "title": "Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
-      "publishedAt": "2026-12-23T18:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "TIDE",
-      "excerpt": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating…",
-      "tags": []
-    },
-    {
       "id": "designboom-a5b3fa3bf549",
       "title": "designboom listens: the festive soundtrack from our favorite holiday films",
       "source": "designboom",
@@ -205,18 +217,6 @@
       "date": "2026.12.23",
       "category": "ESSAY",
       "excerpt": "the designboom team shares the christmas songs and movie soundtracks that bring back memories, inspire traditions, and make the festive season feel special.",
-      "tags": []
-    },
-    {
-      "id": "designboom-4749db5267e6",
-      "title": "inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/",
-      "publishedAt": "2026-12-23T11:07:34.000Z",
-      "date": "2026.12.23",
-      "category": "MATERIAL",
-      "excerpt": "seven wooden machines set silk flags in motion inside a chapel in france, turning air currents into a six-and-a-half-minute choreography of ripples, rotations, and falls.",
       "tags": []
     },
     {
