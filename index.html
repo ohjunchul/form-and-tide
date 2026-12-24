@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FORM &amp; TIDE — Issue 01 · Architecture, Material &amp; Tide</title>
-<meta name="claude:search" content="FORM & TIDE is the homepage prototype of a Korean architecture web magazine about Jeju basalt, exposed concrete, light and tide. Readers browse a cover story, a dark material monograph, a project archive that switches between grid and index views, and a filterable wire of sample news entries that opens in a side reader. Swiss 12-column editorial layout on off-white paper and basalt black.">
+<meta name="claude:search" content="FORM & TIDE is the homepage prototype of a Korean architecture web magazine about Jeju basalt, exposed concrete, light and tide. Readers browse a cover story, a dark material monograph, a project archive that switches between grid and index views, and a filterable wire of daily RSS headlines that opens in a side reader with links to the original articles. Swiss 12-column editorial layout on off-white paper and basalt black.">
 <meta name="description" content="FORM &amp; TIDE는 제주에서 건축과 재료, 조수를 기록하는 웹매거진입니다. 창간호는 현무암과 노출 콘크리트, 그리고 하루 두 번 바뀌는 해안선을 다룹니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,6 +315,11 @@ html.reading{overflow:hidden}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 @media print{.js .cv{clip-path:none!important}.js .hr::before{transform:none!important}.top,.totop,.grain,.progress,.peek{display:none}}
+
+/* 6b. RSS 리더 링크 · 숨김 상태 */
+.p-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 18px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.p-link:hover,.p-link:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--basalt)}
+.p-link[hidden],.badge[hidden],.p-note[hidden],.prose[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -345,7 +350,7 @@ html.reading{overflow:hidden}
     </div>
   </div>
   <figure data-rv>
-    <div class="frame r169 cover-img cv" style="--i:4"><img src="./assets/hero-jeju.jpg" width="1920" height="1080" loading="eager" fetchpriority="high" alt="해질녘 제주의 현무암 돌담과 노출 콘크리트 주택, 반영 연못 너머로 보이는 한라산 실루엣"></div>
+    <div class="frame r169 cover-img cv" style="--i:4"><img src="./assets/hero-jeju.jpg" width="1800" height="1012" loading="eager" fetchpriority="high" alt="바위 해안 위에 선 검은 목재 스튜디오, 잔잔한 바다와 멀리 산등성이"></div>
     <figcaption class="wrap mono cap">COVER — BASALT HORIZON, JEJU / 16:9</figcaption>
   </figure>
   <div class="wrap grid story">
@@ -376,7 +381,7 @@ html.reading{overflow:hidden}
       <div class="sp-l">
         <h2 class="title" id="cover-h" data-rv><span class="cv">돌은 어둠을 쌓고</span><span class="cv" style="--i:2">콘크리트는 빛을 받는다</span></h2>
         <figure class="fig" data-rv>
-          <div class="frame r32 cv lr"><img src="./assets/concrete-light.jpg" width="1500" height="1000" loading="lazy" alt="노출 콘크리트 복도 바닥과 벽을 가로지르는 사선의 빛"></div>
+          <div class="frame r32 cv lr"><img src="./assets/concrete-light.jpg" width="1500" height="1000" loading="lazy" alt="노출 콘크리트 벽과 바닥에 비스듬히 드는 햇빛과 그림자"></div>
           <figcaption class="mono cap">Fig. 1 — Corridor, one ray / 3:2</figcaption>
         </figure>
         <p class="quote" data-rv><span class="cv" style="display:block">제주에서 벽은 바람을 막는 물건이 아니라, 바람을 잘게 나누는 물건이다.</span></p>
@@ -390,7 +395,7 @@ html.reading{overflow:hidden}
           <p>그리고 바다가 있다. 물은 하루 두 번 들고, 두 번 난다. 만조의 해안선에 맞춰 놓은 의자는 간조가 되면 바다에서 멀어진다. 섬에 짓는다는 것은 움직이는 경계 옆에 움직이지 않는 것을 놓는 일이다. 그래서 이곳의 집은 수평선을 소유하려 하지 않는다. 다만 돌 한 줄을 낮게 쌓고, 물이 돌아올 자리를 비워 둔다.</p>
         </div>
         <figure class="fig" data-rv>
-          <div class="frame r32 cv"><img src="./assets/tide-basalt.jpg" width="1500" height="1000" loading="lazy" alt="간조에 드러난 검은 현무암 해안과 콘크리트 방파제"></div>
+          <div class="frame r32 cv"><img src="./assets/tide-basalt.jpg" width="1500" height="1000" loading="lazy" alt="제주 해안의 검은 현무암 주상절리와 파도"></div>
           <figcaption class="mono cap">Fig. 2 — Low tide, breakwater / 3:2</figcaption>
         </figure>
       </div>
@@ -406,7 +411,7 @@ html.reading{overflow:hidden}
     <p class="deck">용암이 식는 동안 빠져나간 기체가 돌 안에 방을 남겼다. 현무암의 구멍은 결손이 아니라 기록이다.</p>
   </div>
   <figure class="mg-img" data-rv>
-    <div class="frame r32 cv lr"><img src="./assets/monograph-basalt.jpg" width="1500" height="1000" loading="lazy" alt="사선 햇빛이 스치는 어두운 다공질 현무암 벽의 클로즈업"></div>
+    <div class="frame r32 cv lr"><img src="./assets/monograph-basalt.jpg" width="1500" height="1000" loading="lazy" alt="굳어 가며 굽이친 검은 용암 표면의 클로즈업"></div>
     <figcaption class="wrap"><span class="grid"><span class="mono cap plate">Plate 01 — Vesicular basalt, raking light / 3:2</span></span></figcaption>
   </figure>
   <div class="wrap grid mg-low">
@@ -445,7 +450,7 @@ html.reading{overflow:hidden}
 <section id="wire" class="wire section" aria-labelledby="wire-h">
   <div class="wrap">
     <div class="hr" data-rv></div>
-    <div class="sec-head"><p class="mono"><b>Daily Wire</b> — Archive 24</p><p class="mono">05:00 KST</p></div>
+    <div class="sec-head"><p class="mono"><b>Daily Wire</b> — Archive 24</p><p class="mono" id="wire-updated">05:00 KST</p></div>
     <div class="grid wire-top">
       <h2 class="title" id="wire-h" data-rv><span class="cv">Headlines at Five</span></h2>
       <p class="deck" lang="en">Public headlines &amp; field notes on architecture, material and tide. Auto-collected 05:00 KST.</p>
@@ -471,7 +476,7 @@ html.reading{overflow:hidden}
       <article class="lab" data-rv><div class="hr"></div><span class="mono">03</span><h3><span class="cv" style="display:block;--i:2">Code &amp; Structure Automation</span></h3><p class="mono" style="padding:8px 0 0">Script · Check · Repeat</p><p>반복되는 검토와 도면 정리를 스크립트에 맡긴다. 기계가 세는 동안 사람은 벽의 두께와 창의 위치를 한 번 더 의심한다.</p></article>
     </div>
     <figure class="lab-fig" data-rv>
-      <div class="frame r169 cv"><img src="./assets/lab-atelier.jpg" width="1600" height="1200" loading="lazy" alt="흰 매스 모형과 도구가 놓인 스튜디오 책상"></div>
+      <div class="frame r169 cv"><img src="./assets/lab-atelier.jpg" width="1600" height="1200" loading="lazy" alt="작업대에서 모형을 다듬는 건축가와 벽에 붙은 도면들"></div>
       <figcaption class="mono cap">Desk with a white model / 16:9 crop</figcaption>
     </figure>
   </div>
@@ -502,11 +507,12 @@ html.reading{overflow:hidden}
   <div class="p-body" id="p-body" tabindex="-1">
     <p class="mono" id="p-meta"></p>
     <h2 class="p-title" id="p-title"></h2>
-    <p class="mono badge">SAMPLE ENTRY — 공개 RSS 24건 규격 예시</p>
+    <p class="mono badge" id="p-badge">SAMPLE ENTRY — 공개 RSS 24건 규격 예시</p>
     <p class="p-ex" id="p-ex"></p>
     <div class="prose" id="p-text"></div>
     <p class="mono p-src" id="p-src"></p>
-    <p class="p-note">형식을 보이기 위해 쓴 예시 글이며, 해당 매체가 실제로 보도한 내용이 아닙니다.</p>
+    <p class="p-note" id="p-note">형식을 보이기 위해 쓴 예시 글이며, 해당 매체가 실제로 보도한 내용이 아닙니다.</p>
+    <a class="mono p-link" id="p-link" href="#" target="_blank" rel="noopener noreferrer" hidden>원문 기사 보기 ↗</a>
   </div>
   <div class="p-nav"><button type="button" class="mono" id="p-prev">← 이전 기사</button><button type="button" class="mono" id="p-next">다음 기사 →</button></div>
 </aside>
@@ -521,14 +527,14 @@ const pad = n => String(n).padStart(2, '0');
 
 /* 아카이브 8건. c는 그리드 뷰의 컬럼 위치, r은 이미지 비율입니다. */
 const WORKS = [
-  { t:'The Basalt Horizon', k:'House', p:'Jeju', y:2026, img:'hero-jeju.jpg', c:'1/8', r:'r32', w:1920, h:1080, x:'돌담의 높이를 수평선에 맞춘 집. 연못이 산의 윤곽을 한 번 더 그린다.', a:'해질녘 현무암 돌담과 콘크리트 주택, 반영 연못과 한라산 실루엣' },
-  { t:'Courtyard of Timber and Stone', k:'Housing', p:'Seogwipo', y:2026, img:'project-seoho.jpg', c:'8/13', r:'r43', w:1600, h:1200, x:'여러 세대가 하나의 안뜰을 나눠 쓴다. 나무는 위에서, 돌은 아래에서 만난다.', a:'목재와 돌로 마감한 다세대 주택의 안뜰' },
-  { t:'Gate of Stone, House of Pine', k:'House', p:'Jeju', y:2025, img:'project-doryeon.jpg', c:'1/6', r:'r43', w:1600, h:1200, x:'대문을 여는 순간 소나무가 먼저 보인다. 집은 그 뒤로 한 걸음 물러난다.', a:'현무암 대문담과 소나무가 서 있는 주택' },
-  { t:'Concrete Lobby, Morning Light', k:'Commercial', p:'Seoul', y:2025, img:'project-cheongdam.jpg', c:'6/13', r:'r43', w:1600, h:1200, x:'오전 한때만 빛이 드는 로비. 상가의 얼굴을 유리가 아니라 벽이 맡는다.', a:'노출 콘크리트 상가 파사드와 유리 로비' },
-  { t:'Table with a White Model', k:'Studio', p:'Jeju', y:2025, img:'lab-atelier.jpg', c:'1/5', r:'r43', w:1600, h:1200, x:'손바닥만 한 흰 덩어리로 시작한 하루의 기록.', a:'흰 매스 모형이 놓인 스튜디오 책상' },
-  { t:'Wall against Tide', k:'Essay', p:'Jeju', y:2026, img:'tide-basalt.jpg', c:'6/13', r:'r32', w:1500, h:1000, x:'물이 빠진 뒤에야 벽의 발치가 드러난다. 방파제와 갯바위가 나눠 가진 오후.', a:'간조의 검은 현무암 해안과 콘크리트 방파제' },
-  { t:'Corridor in One Ray', k:'Material', p:'Jeju', y:2026, img:'concrete-light.jpg', c:'1/8', r:'r32', w:1500, h:1000, x:'복도를 가로지르는 빛 한 줄이 벽의 결을 읽어 준다.', a:'노출 콘크리트 복도에 든 사선의 빛' },
-  { t:'Vesicular', k:'Monograph', p:'Jeju', y:2026, img:'monograph-basalt.jpg', c:'9/13', r:'r32', w:1500, h:1000, x:'구멍의 크기로 용암이 식은 속도를 짐작하는 재료 노트.', a:'다공질 현무암 벽의 클로즈업' }
+  { t:'The Basalt Horizon', k:'House', p:'Jeju', y:2026, img:'hero-jeju.jpg', c:'1/8', r:'r32', w:1800, h:1012, x:'돌담의 높이를 수평선에 맞춘 집. 연못이 산의 윤곽을 한 번 더 그린다.', a:'바위 해안 위에 선 검은 목재 스튜디오와 잔잔한 바다, 멀리 산등성이' },
+  { t:'Courtyard of Timber and Stone', k:'Housing', p:'Seogwipo', y:2026, img:'project-seoho.jpg', c:'8/13', r:'r43', w:1600, h:1200, x:'여러 세대가 하나의 안뜰을 나눠 쓴다. 나무는 위에서, 돌은 아래에서 만난다.', a:'수직 목재 스크린과 석재 마감으로 된 2층 현대 주택' },
+  { t:'Gate of Stone, House of Pine', k:'House', p:'Jeju', y:2025, img:'project-doryeon.jpg', c:'1/6', r:'r43', w:1600, h:1200, x:'대문을 여는 순간 소나무가 먼저 보인다. 집은 그 뒤로 한 걸음 물러난다.', a:'소나무 숲과 잔디 정원 사이에 선 목재와 패널 마감의 현대 주택' },
+  { t:'Concrete Lobby, Morning Light', k:'Commercial', p:'Seoul', y:2025, img:'project-cheongdam.jpg', c:'6/13', r:'r43', w:1600, h:1200, x:'오전 한때만 빛이 드는 로비. 상가의 얼굴을 유리가 아니라 벽이 맡는다.', a:'아침 햇살이 유리벽으로 드는 로비와 라운지 의자' },
+  { t:'Table with a White Model', k:'Studio', p:'Jeju', y:2025, img:'lab-atelier.jpg', c:'1/5', r:'r43', w:1600, h:1200, x:'손바닥만 한 흰 덩어리로 시작한 하루의 기록.', a:'벽에 도면을 붙이고 책상에서 모형을 다듬는 건축가' },
+  { t:'Wall against Tide', k:'Essay', p:'Jeju', y:2026, img:'tide-basalt.jpg', c:'6/13', r:'r32', w:1500, h:1000, x:'물이 빠진 뒤에야 벽의 발치가 드러난다. 방파제와 갯바위가 나눠 가진 오후.', a:'제주 해안의 검은 현무암 주상절리와 파도' },
+  { t:'Corridor in One Ray', k:'Material', p:'Jeju', y:2026, img:'concrete-light.jpg', c:'1/8', r:'r32', w:1500, h:1000, x:'복도를 가로지르는 빛 한 줄이 벽의 결을 읽어 준다.', a:'노출 콘크리트 벽에 비스듬히 드는 햇빛과 그림자' },
+  { t:'Vesicular', k:'Monograph', p:'Jeju', y:2026, img:'monograph-basalt.jpg', c:'9/13', r:'r32', w:1500, h:1000, x:'구멍의 크기로 용암이 식은 속도를 짐작하는 재료 노트.', a:'굳어 가며 굽이친 검은 용암 표면의 클로즈업' }
 ];
 
 const DZ='Dezeen', AD='ArchDaily', DB='designboom', AM='AEC Magazine', FT='FORM & TIDE';
@@ -642,22 +648,39 @@ works.addEventListener('mouseleave', hidePeek);
 
 /* 데일리 와이어 */
 const CATS = ['ALL', 'COMPETITION', 'MATERIAL', 'TIDE', 'ESSAY'];
+const SRC_SHORT = { 'McNeel · Rhino Blog': 'Rhino Blog' };
 const rowsEl = $('rows');
-let cat = 'ALL', shown = WIRE.map((_, i) => i);
+let cat = 'ALL', shown = [], wire = [], hay = [], rowEls = [], live = false;
 $('filters').innerHTML = CATS.map(c => `<button type="button" class="mono" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
-rowsEl.innerHTML = WIRE.map((n, i) => `
+
+const wireDate = iso => { const d = new Date(new Date(iso).getTime() + 9 * 3600e3); return `${d.getUTCFullYear()}.${pad(d.getUTCMonth() + 1)}.${pad(d.getUTCDate())}`; };
+function renderWire(list, isLive) {
+  live = !!isLive;
+  wire = list.map(n => ({
+    c: CATS.includes(n.c || n.category) ? (n.c || n.category) : 'ESSAY',
+    d: n.d || wireDate(n.publishedAt),
+    s: n.s || SRC_SHORT[n.source] || n.source || '',
+    t: n.t || n.title || '',
+    x: n.x || n.excerpt || '',
+    u: n.u || n.url || '',
+    b: n.b || null
+  }));
+  rowsEl.innerHTML = wire.map((n, i) => `
 <li class="row" data-rv><div class="hr"></div><button type="button" data-n="${i}" aria-haspopup="dialog">
-  <span class="mono d">${n.d}</span><span class="mono c">${n.c}</span><span class="t">${esc(n.t)}</span><span class="mono s">${esc(n.s)}</span><span class="a" aria-hidden="true">↗</span>
+  <span class="mono d">${esc(n.d)}</span><span class="mono c">${esc(n.c)}</span><span class="t">${esc(n.t)}</span><span class="mono s">${esc(n.s)}</span><span class="a" aria-hidden="true">↗</span>
 </button></li>`).join('');
-const rowEls = [...rowsEl.children];
-const hay = WIRE.map(n => [n.t, n.x, n.s].join(' ').toLowerCase());
+  rowEls = [...rowsEl.children];
+  hay = wire.map(n => [n.t, n.x, n.s, n.c].join(' ').toLowerCase());
+  rowEls.forEach(el => io.observe(el));
+  applyWire();
+}
 function applyWire() {
   const q = $('q').value.trim().toLowerCase();
-  shown = WIRE.map((_, i) => i).filter(i => (cat === 'ALL' || WIRE[i].c === cat) && hay[i].includes(q));
+  shown = wire.map((_, i) => i).filter(i => (cat === 'ALL' || wire[i].c === cat) && hay[i].includes(q));
   rowEls.forEach((el, i) => { el.hidden = !shown.includes(i); });
   rowsEl.hidden = !shown.length;
   $('none').hidden = !!shown.length;
-  $('count').textContent = `SHOWING ${pad(shown.length)} / 24 SLOTS · SAMPLE`;
+  $('count').textContent = `SHOWING ${pad(shown.length)} / ${pad(wire.length)} · ${live ? 'LIVE RSS' : 'SAMPLE'}`;
 }
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -667,20 +690,54 @@ $('filters').addEventListener('click', e => {
   applyWire();
 });
 $('q').addEventListener('input', applyWire);
-applyWire();
+renderWire(WIRE, false);
+
+/* 실제 RSS 24건 — 공개 피드에서 매일 05:00 KST 자동 수집된 ./data/insights.json */
+(async function loadWire() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('./data/insights.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const items = Array.isArray(data && data.items) ? data.items.filter(x => x && x.title && x.url) : [];
+    if (!items.length) throw new Error('empty');
+    renderWire(items, true);
+    const t = data.generatedAt ? new Date(data.generatedAt) : null;
+    if (t && !isNaN(t)) {
+      const k = new Date(t.getTime() + 9 * 3600e3);
+      $('wire-updated').textContent = `UPDATED ${k.getUTCFullYear()}.${pad(k.getUTCMonth() + 1)}.${pad(k.getUTCDate())} ${pad(k.getUTCHours())}:${pad(k.getUTCMinutes())} KST`;
+    }
+  } catch (err) {
+    /* 오프라인·file:// 이면 샘플 16건을 그대로 둔다 */
+  }
+})();
 
 /* 리더 패널 */
 const panel = $('panel'), behind = [$('top'), $('main'), $('colophon'), $('totop')];
 let cur = -1, opener = null;
 function fill(i) {
-  const n = WIRE[i], at = shown.indexOf(i);
+  const n = wire[i], at = shown.indexOf(i);
   cur = i;
   $('p-pos').textContent = `${pad(at + 1)} / ${pad(shown.length)}`;
   $('p-meta').textContent = `${n.c} · ${n.d} · ${n.s}`;
   $('p-title').textContent = n.t;
   $('p-ex').textContent = n.x;
-  $('p-text').replaceChildren(...n.b.map(s => Object.assign(document.createElement('p'), { textContent: s })));
-  $('p-src').textContent = `원문 매체 — ${n.s}`;
+  if (n.b) {
+    $('p-text').replaceChildren(...n.b.map(s => Object.assign(document.createElement('p'), { textContent: s })));
+    $('p-text').hidden = false;
+    $('p-badge').hidden = false;
+    $('p-note').hidden = false;
+    $('p-link').hidden = true;
+    $('p-src').textContent = `원문 매체 — ${n.s}`;
+  } else {
+    $('p-text').replaceChildren();
+    $('p-text').hidden = true;
+    $('p-badge').hidden = true;
+    $('p-note').hidden = true;
+    $('p-link').hidden = !n.u;
+    if (n.u) $('p-link').href = n.u;
+    $('p-src').textContent = `출처 — ${n.s}`;
+  }
   $('p-prev').disabled = at <= 0;
   $('p-next').disabled = at >= shown.length - 1;
   $('p-body').scrollTop = 0;
