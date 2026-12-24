@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-12-24T14:37:21.844Z",
+  "notice": "제목·발행일·매체명·짧은 발췌·원문 링크만 공개 피드에서 수집합니다. 기사 전문은 저장하거나 복제하지 않습니다.",
+  "sources": [
+    {
+      "id": "archdaily",
+      "name": "ArchDaily",
+      "url": "https://www.archdaily.com/rss",
+      "ok": true,
+      "count": 8
+    },
+    {
+      "id": "dezeen",
+      "name": "Dezeen",
+      "url": "https://www.dezeen.com/feed/",
+      "ok": true,
+      "count": 8
+    },
+    {
+      "id": "designboom",
+      "name": "designboom",
+      "url": "https://www.designboom.com/feed/",
+      "ok": true,
+      "count": 8
+    },
+    {
+      "id": "aecmag",
+      "name": "AEC Magazine",
+      "url": "https://aecmag.com/feed/",
+      "ok": true,
+      "count": 8
+    },
+    {
+      "id": "rhino",
+      "name": "Rhino Blog",
+      "url": "https://blog.rhino3d.com/feeds/posts/default",
+      "ok": true,
+      "count": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "designboom-4d3c23316acf",
+      "title": "lee jimin stitches memories of food, family and hospitality into delicate sculptures",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/lee-jimin-memories-food-family-hospitality-delicate-sculptures/",
+      "publishedAt": "2026-12-24T11:35:50.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "the seoul-based artist recreates the familiar forms of bread, fruit and other foods in delicate textile compositions, examining how everyday acts of nourishment become carriers of…",
+      "tags": []
+    },
+    {
+      "id": "dezeen-2f065feb93e5",
+      "title": "MVRDV \"pushes the boundaries of what we see as normal\" with photovoltaic-covered building in Taiwan",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/24/mvrdv-sun-rock-solar-panels/",
+      "publishedAt": "2026-12-24T11:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "MATERIAL",
+      "excerpt": "More than 2,000 solar panels are layered across the exterior of Sun Rock, a self-sustaining office and maintenance building that Dutch studio MVRDV has completed in Taichung…",
+      "tags": []
+    },
+    {
+      "id": "dezeen-e0db87a2d7dd",
+      "title": "The top 10 holiday homes and cabins of 2026",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/24/top-holiday-homes-2026-review/",
+      "publishedAt": "2026-12-24T10:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "Dreaming of getting away from it all next year? For inspiration, here are 10 of the most popular holiday homes published on Dezeen in 2026.",
+      "tags": []
+    },
+    {
+      "id": "archdaily-6b43ff5031c6",
+      "title": "Why Architects Keep Returning to Lime",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime",
+      "publishedAt": "2026-12-24T07:30:00.000Z",
+      "date": "2026.12.24",
+      "category": "MATERIAL",
+      "excerpt": "The history of the use of lime in the construction industry dates back thousands of years, spanning cultures and communities worldwide. In fact, around 4000 B.C., the ancient…",
+      "tags": []
+    },
+    {
+      "id": "designboom-89047d0f7ec0",
+      "title": "cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/cyril-lancelin-christmas-tree-immersive-inflatable-hexflake-perth/",
+      "publishedAt": "2026-12-24T07:15:07.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "hexflake stacks inflated hexagonal modules into an eight-meter pyramidal tree lined with layered graphics, walkable passages, and programmed lighting.",
+      "tags": []
+    },
+    {
+      "id": "archdaily-5f8e5832a06d",
+      "title": "Alaverdi Resort / Surgula Studio",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190395/alaverdi-resort-surgula-studio",
+      "publishedAt": "2026-12-24T07:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "Beside the historic Alaverdi Monastery in eastern Georgia, a 38-key independent resort translates the country's ecclesiastical and rock-cut heritage into a contemporary place of…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-aed23501a79b",
+      "title": "Barcelona’s New Waterfront Venue and Istanbul’s Upcoming Museum: This Week’s Review",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190788/barcelonas-new-waterfront-venue-and-istanbuls-upcoming-museum-this-weeks-review",
+      "publishedAt": "2026-12-24T06:30:00.000Z",
+      "date": "2026.12.24",
+      "category": "TIDE",
+      "excerpt": "Architecture is increasingly shaped by the ways buildings negotiate their relationship with the public realm, whether through the transformation of existing urban infrastructure…",
+      "tags": []
+    },
+    {
+      "id": "dezeen-26661170f4cc",
+      "title": "NoMad Singapore targets lifestyle travellers with art-filled interiors",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/24/nomad-singapore-art-filled-interiors/",
+      "publishedAt": "2026-12-24T06:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "The NoMad hotel chain has opened its first property in Singapore, featuring architecture by WOHA and interiors by Kevin Klein Design.",
+      "tags": []
+    },
+    {
+      "id": "archdaily-687b7f3cf620",
+      "title": "Delft Student Rowing Association Laga | Circular clubhouse / de Architekten Cie",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190394/delft-student-rowing-association-laga-circular-clubhouse-de-architekten-cie",
+      "publishedAt": "2026-12-24T06:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "MATERIAL",
+      "excerpt": "Delftsche Studenten RoeiVereeniging Laga is one of the oldest and most prominent rowing clubs in the Netherlands. With a growing membership and a strong sporting tradition, the…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-ede09d06d263",
+      "title": "From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change",
+      "publishedAt": "2026-12-24T05:30:00.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "From building codes to mobility restrictions and new diplomatic roles within city governments, climate policy is increasingly being shaped at the local level through a widening…",
+      "tags": []
+    },
+    {
+      "id": "designboom-9d9d1e7c7cf0",
+      "title": "TOP 10 personal gadgets of 2026: from retro tech to playful inventions",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/technology/top-10-personal-gadgets-of-2026/",
+      "publishedAt": "2026-12-24T00:34:29.000Z",
+      "date": "2026.12.24",
+      "category": "ESSAY",
+      "excerpt": "from apple’s first foldable iphone to wearable tamagotchis and compostable cameras, these ten devices rethink how we interact with everyday technology.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-c339cfad65ef",
+      "title": "\"Exceptionally crafted\" rammed-earth house wins RIBA House of the Year 2026",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/23/riba-house-year-2026-rammed-earth/",
+      "publishedAt": "2026-12-23T21:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "MATERIAL",
+      "excerpt": "A rural British residence designed by London practice Tuckey Design Studio and built from earth dug from its site has been named House of the Year by the Royal Institute of…",
+      "tags": []
+    },
+    {
+      "id": "dezeen-5169693f9aff",
+      "title": "Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
+      "publishedAt": "2026-12-23T18:00:00.000Z",
+      "date": "2026.12.24",
+      "category": "TIDE",
+      "excerpt": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating…",
+      "tags": []
+    },
+    {
+      "id": "designboom-a5b3fa3bf549",
+      "title": "designboom listens: the festive soundtrack from our favorite holiday films",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/designboom-listens-festive-soundtrack-favorite-holiday-films/",
+      "publishedAt": "2026-12-23T11:22:45.000Z",
+      "date": "2026.12.23",
+      "category": "ESSAY",
+      "excerpt": "the designboom team shares the christmas songs and movie soundtracks that bring back memories, inspire traditions, and make the festive season feel special.",
+      "tags": []
+    },
+    {
+      "id": "designboom-4749db5267e6",
+      "title": "inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/",
+      "publishedAt": "2026-12-23T11:07:34.000Z",
+      "date": "2026.12.23",
+      "category": "MATERIAL",
+      "excerpt": "seven wooden machines set silk flags in motion inside a chapel in france, turning air currents into a six-and-a-half-minute choreography of ripples, rotations, and falls.",
+      "tags": []
+    },
+    {
+      "id": "rhino-6e75c7271018",
+      "title": "CUT, the international prize for AI films about architecture, opens to Rhino users worldwide",
+      "source": "Rhino Blog",
+      "sourceUrl": "https://blog.rhino3d.com/feeds/posts/default",
+      "url": "https://blog.rhino3d.com/2026/12/cut-international-prize-for-ai-films.html",
+      "publishedAt": "2026-12-22T12:11:12.155Z",
+      "date": "2026.12.22",
+      "category": "COMPETITION",
+      "excerpt": "CUT is the first international prize for short films about architecture and cities made entirely with AI. Track 1, the Artà Brief, asks entrants to invent an installation for the…",
+      "tags": []
+    },
+    {
+      "id": "rhino-fb99c712cede",
+      "title": "Danio: Agent-based evacuation simulation for Rhino and Grasshopper",
+      "source": "Rhino Blog",
+      "sourceUrl": "https://blog.rhino3d.com/feeds/posts/default",
+      "url": "https://blog.rhino3d.com/2026/12/danio-agent-based-evacuation-simulation.html",
+      "publishedAt": "2026-12-22T10:31:42.281Z",
+      "date": "2026.12.22",
+      "category": "ESSAY",
+      "excerpt": "Danio is an agent-based emergency evacuation simulation tool developed for architects and researchers working with Rhino and Grasshopper. Starting directly from architectural…",
+      "tags": []
+    },
+    {
+      "id": "aecmag-fc4fd3e22ec9",
+      "title": "Which workstation is right for your AEC workflow?",
+      "source": "AEC Magazine",
+      "sourceUrl": "https://aecmag.com/feed/",
+      "url": "https://aecmag.com/sponsored-content/which-workstation-is-right-for-your-aec-workflow/",
+      "publishedAt": "2026-12-18T07:00:28.000Z",
+      "date": "2026.12.18",
+      "category": "ESSAY",
+      "excerpt": "Matching the right machine to the right role matters as much as the hardware itself",
+      "tags": []
+    },
+    {
+      "id": "rhino-04272c5cbcab",
+      "title": "Rhino 9 is here!",
+      "source": "Rhino Blog",
+      "sourceUrl": "https://blog.rhino3d.com/feeds/posts/default",
+      "url": "https://blog.rhino3d.com/2026/12/rhino-9-is-here.html",
+      "publishedAt": "2026-12-17T16:23:17.965Z",
+      "date": "2026.12.18",
+      "category": "ESSAY",
+      "excerpt": "Rhino 9 for Windows and Mac has been released. It is the result of a long work-in-progress phase in which many of you tested it, reported what was broken, and told us what was…",
+      "tags": []
+    },
+    {
+      "id": "rhino-9ce98f80d1be",
+      "title": "food4Rhino Webinar: NodePen - New recorded webinar now available!",
+      "source": "Rhino Blog",
+      "sourceUrl": "https://blog.rhino3d.com/feeds/posts/default",
+      "url": "https://blog.rhino3d.com/2026/12/food4rhino-webinar-nodepen-run_0102598947.html",
+      "publishedAt": "2026-12-17T13:52:14.827Z",
+      "date": "2026.12.17",
+      "category": "ESSAY",
+      "excerpt": "Latest food4Rhino Webinar now available. Watch it now! Take a moment to learn the difference between AI in Rhino and NodePen, and how they both let you work with Rhino and…",
+      "tags": []
+    },
+    {
+      "id": "aecmag-05881ba66ef7",
+      "title": "HP expands range of Build Workspace connected printers",
+      "source": "AEC Magazine",
+      "sourceUrl": "https://aecmag.com/feed/",
+      "url": "https://aecmag.com/hardware/hp-expands-range-of-build-workspace-connected-printers/",
+      "publishedAt": "2026-12-09T18:45:46.000Z",
+      "date": "2026.12.10",
+      "category": "ESSAY",
+      "excerpt": "New Build Connected Edition MFPs deliver on-device app to help bring print and digital drawings closer together",
+      "tags": []
+    },
+    {
+      "id": "aecmag-46c3ae22a870",
+      "title": "HP expands AI workstation range and builds out MCP CAD skills",
+      "source": "AEC Magazine",
+      "sourceUrl": "https://aecmag.com/feed/",
+      "url": "https://aecmag.com/workstations/hp-expands-ai-workstation-range-and-builds-out-mcp-cad-skills/",
+      "publishedAt": "2026-12-09T18:45:36.000Z",
+      "date": "2026.12.10",
+      "category": "ESSAY",
+      "excerpt": "HP Z2 Mini G3a and HP ZBook Ultra G3a 16-inch offer up to 160 GB to the GPU to run CAD, LLMs, and MCP server on single device",
+      "tags": []
+    },
+    {
+      "id": "aecmag-e0b9f88502bf",
+      "title": "Chaos acquires Finch to expand into AI-driven architectural design",
+      "source": "AEC Magazine",
+      "sourceUrl": "https://aecmag.com/feed/",
+      "url": "https://aecmag.com/cad/chaos-acquires-finch-to-expand-into-ai-driven-architectural-design/",
+      "publishedAt": "2026-12-09T15:04:13.000Z",
+      "date": "2026.12.10",
+      "category": "ESSAY",
+      "excerpt": "Chaos plans to integrate generative building design into Enscape in 2027",
+      "tags": []
+    },
+    {
+      "id": "aecmag-e9c836ebc867",
+      "title": "The one-man geometry kernel",
+      "source": "AEC Magazine",
+      "sourceUrl": "https://aecmag.com/feed/",
+      "url": "https://aecmag.com/cad/the-one-man-geometry-kernel/",
+      "publishedAt": "2026-12-09T09:58:11.000Z",
+      "date": "2026.12.09",
+      "category": "ESSAY",
+      "excerpt": "John Bacus has built an open-source, exact-surface geometry kernel for architecture called the Commonplace Kernel",
+      "tags": []
+    }
+  ]
+}
