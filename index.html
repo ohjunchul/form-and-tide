@@ -1,0 +1,746 @@
+<!DOCTYPE html><!-- 건축 웹매거진 FORM & TIDE 창간호 홈페이지 프로토타입. 마크업, 스타일, 데이터, 동작을 모두 담은 단일 파일입니다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM &amp; TIDE — Issue 01 · Architecture, Material &amp; Tide</title>
+<meta name="claude:search" content="FORM & TIDE is the homepage prototype of a Korean architecture web magazine about Jeju basalt, exposed concrete, light and tide. Readers browse a cover story, a dark material monograph, a project archive that switches between grid and index views, and a filterable wire of sample news entries that opens in a side reader. Swiss 12-column editorial layout on off-white paper and basalt black.">
+<meta name="description" content="FORM &amp; TIDE는 제주에서 건축과 재료, 조수를 기록하는 웹매거진입니다. 창간호는 현무암과 노출 콘크리트, 그리고 하루 두 번 바뀌는 해안선을 다룹니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+/* 첫 페인트 전에 리빌 초기 상태를 걸고, 불러오지 못한 이미지는 아이콘 없이 대체색만 남깁니다. */
+document.documentElement.classList.add('js');
+document.addEventListener('error', function (e) {
+  if (e.target && e.target.tagName === 'IMG') e.target.classList.add('is-missing');
+}, true);
+</script>
+<style>
+:root{
+  --paper:#F4F1EA; --paper-2:#ECE7DC; --basalt:#111110; --ink:#17181A; --stone:#6B6861; --accent:#C85A32;
+  --line:rgba(23,24,26,.16); --line-dark:rgba(244,241,234,.16);
+  --ease:cubic-bezier(0.16,1,0.3,1); --dur-reveal:1.1s; --dur-view:.7s; --dur-panel:.65s;
+  --gutter:clamp(16px,2.4vw,32px);
+  --font-display:'Instrument Serif',Georgia,serif; --font-mono:'JetBrains Mono',ui-monospace,monospace; --font-sans:'Archivo',Pretendard,'Apple SD Gothic Neo',sans-serif;
+  /* 한글이 명조나 굴림으로 떨어지지 않도록 같은 서체 뒤에 한글 고딕을 이어 붙인 스택 */
+  --ko:Pretendard,'Apple SD Gothic Neo','Malgun Gothic';
+  --display-ko:'Instrument Serif',var(--ko),Georgia,serif;
+  --mono-ko:'JetBrains Mono',var(--ko),ui-monospace,monospace;
+  --sans-ko:'Archivo',var(--ko),sans-serif;
+  --head:56px; --anchor:44px;
+  --hair:var(--line);
+  --mute:var(--stone);
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--anchor);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--head);background:var(--paper);color:var(--ink);font:400 16px/1.75 var(--sans-ko);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:400}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;appearance:none;-webkit-appearance:none}
+button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+img.is-missing{visibility:hidden}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--basalt)}
+
+.mono{font:400 11px/1.6 var(--mono-ko);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mono b{font-weight:500;color:var(--ink)}
+.dark .mono b{color:var(--paper)}
+.title{display:flex;flex-direction:column;font-family:var(--display-ko);font-size:clamp(2.4rem,5.2vw,5.2rem);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.deck{font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.6;text-wrap:pretty}
+.wrap{max-width:1760px;margin-inline:auto;padding-inline:var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.section{padding-block:clamp(72px,9vw,144px)}
+.dark{background:var(--basalt);color:var(--paper);--hair:var(--line-dark);--mute:rgba(244,241,234,.64)}
+.hr{height:1px}
+.hr::before{content:"";display:block;height:1px;background:var(--hair);transform-origin:0 50%}
+.frame{position:relative;overflow:hidden;background:#111110}
+.r169{aspect-ratio:16/9}.r32{aspect-ratio:3/2}.r43{aspect-ratio:4/3}
+.cap{margin-top:12px}
+.go{display:inline-block;padding-block:12px;border-bottom:1px solid currentColor;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.go.mono{color:inherit}
+.go:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 커튼 리빌 */
+.cv{--i:0}
+.title .cv,.mast .cv,.word .cv{display:block;padding-block:.16em;margin-block:-.16em;padding-right:.06em}
+.js .cv{clip-path:inset(0 0 100% 0);transition:clip-path var(--dur-reveal) var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.js .cv.lr{clip-path:inset(0 100% 0 0)}
+.js .is-in .cv,.js .is-in .cv.lr,.js .is-in.cv{clip-path:inset(0 0 0 0)}
+.js .is-open .cv{clip-path:none;transition:none}
+.js [data-rv] .hr::before,.js .hr[data-rv]::before{transform:scaleX(0);transition:transform .9s var(--ease)}
+.js [data-rv].is-in .hr::before,.js .hr[data-rv].is-in::before{transform:none}
+
+/* 1. 상단 바 */
+.progress{position:fixed;inset:0 0 auto;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:50}
+.top{position:fixed;inset:0 0 auto;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);transition:background-color .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.top.is-dark{background:var(--basalt);color:var(--paper);border-color:var(--line-dark)}
+.top .wrap{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);height:var(--head);transition:height .5s var(--ease)}
+.top.is-small .wrap{height:44px}
+.top .mono{color:inherit}
+.brand{margin-right:auto;font:400 22px/1 var(--font-display);letter-spacing:-.01em;white-space:nowrap}
+.top nav{display:flex;gap:clamp(18px,2.4vw,36px)}
+.top nav a{position:relative;padding-block:10px;white-space:nowrap}
+.top nav a::after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.top nav a:hover::after{transform:none}
+.kst{white-space:nowrap}
+
+/* 2. 커버 */
+.issue{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 24px;padding-block:14px}
+.issue i{font-style:normal}
+.mast{display:flex;justify-content:space-between;align-items:baseline;padding-block:clamp(20px,2.4vw,36px) clamp(18px,2vw,30px);font:400 clamp(4.2rem,13.5vw,13rem)/.84 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.mast h1{font:inherit;letter-spacing:inherit}
+.mast h1 span span{display:inline-block}
+.mast .num{color:var(--accent)}
+.cover-img img{transition:transform 1.6s var(--ease)}
+.js .cover-img img{transform:scale(1.06)}
+.js .is-in .cover-img img{transform:none}
+.story{padding-top:12px;padding-bottom:clamp(72px,9vw,144px)}
+.story-l{grid-column:1/8}
+.story-l .title{margin-top:18px}
+.story-l .deck{max-width:34em;margin-top:clamp(20px,2.4vw,36px)}
+.story-l .go{margin-top:clamp(20px,2.4vw,36px)}
+.story-r{grid-column:9/13}
+.index-list{margin-top:18px}
+.index-list a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;padding-block:13px;border-top:1px solid var(--line)}
+.index-list li:last-child a{border-bottom:1px solid var(--line)}
+.index-list .t{font:400 1.35rem/1.2 var(--display-ko);transition:transform .5s var(--ease)}
+.index-list a:hover .t{transform:translateX(6px)}
+.index-list a:hover .mono:first-child{color:var(--accent)}
+
+/* 3. 커버 스토리 */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding-top:14px}
+.spread{margin-top:clamp(40px,5vw,80px)}
+.sp-l{grid-column:1/8}
+.sp-r{grid-column:9/13}
+.sp-l .fig{margin-top:clamp(36px,4.4vw,72px)}
+#cover-h{line-height:1.14}
+.quote{margin-top:clamp(36px,4.4vw,72px);max-width:17em;font:400 clamp(1.5rem,2.6vw,2.5rem)/1.35 var(--display-ko);letter-spacing:-.02em}
+.sp-r .deck{margin-bottom:28px;font-weight:500}
+.prose p+p{margin-top:1.3em}
+.prose.drop p:first-child::first-letter{float:left;font:400 4.7em/.82 var(--display-ko);padding:.09em .12em 0 0;color:var(--ink)}
+.sp-r .fig{margin-top:clamp(36px,4.4vw,72px)}
+
+/* 4. 모노그래프 */
+.mg{position:relative;padding-block:clamp(72px,9vw,144px)}
+.mg-num{position:absolute;inset:clamp(72px,9vw,144px) 0;z-index:2;pointer-events:none}
+.mg-num span{position:sticky;top:76px;display:inline-block;font:400 clamp(5rem,11vw,11rem)/.84 var(--font-display);letter-spacing:-.03em}
+.mg-top>*{grid-column:3/13}
+.mg-top .title{margin-top:20px;max-width:9em;font-size:clamp(3rem,8.4vw,8.6rem);line-height:.94}
+.mg-top .deck{grid-column:3/9;margin-top:clamp(24px,3vw,44px);color:rgba(244,241,234,.86)}
+.mg-img{margin-top:clamp(48px,6vw,96px)}
+.plate{grid-column:3/-1}
+.mg-low{margin-top:clamp(40px,5vw,80px)}
+.mg-spec{grid-column:3/7}
+.mg-body{grid-column:8/13;color:rgba(244,241,234,.88)}
+.spec{width:100%;border-collapse:collapse;margin-top:14px;border-top:1px solid var(--line-dark)}
+.spec th,.spec td{padding:15px 0;border-bottom:1px solid var(--line-dark);text-align:left;vertical-align:baseline;font-weight:400}
+.spec th{width:40%}
+.spec td{color:var(--paper)}
+
+/* 5. 아카이브 */
+.toggle{display:flex;border:1px solid var(--ink)}
+.toggle button{position:relative;min-height:44px;padding:0 20px;color:var(--stone)}
+.toggle button+button{border-left:1px solid var(--ink)}
+.toggle button::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.toggle [aria-selected=true]{color:var(--ink);font-weight:500}
+.toggle [aria-selected=true]::after{transform:none}
+.arc-head{align-items:center;padding-top:20px}
+.arc-title{margin-top:clamp(24px,3vw,48px)}
+.works{margin-top:clamp(36px,4.4vw,72px);overflow:clip;overflow-anchor:none;row-gap:clamp(48px,6vw,96px)}
+.work{position:relative;--hair:var(--line)}
+.work h3{font:400 clamp(1.35rem,2.2vw,2.2rem)/1.12 var(--font-display);letter-spacing:-.01em}
+.work h3 span{display:inline-block;padding-bottom:3px;position:relative}
+.work h3 span::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.work h3 span{transition:transform .6s var(--ease)}
+.w-no{color:var(--ink)}
+.w-deck{font-size:15px;line-height:1.65;color:var(--stone)}
+.w-meta{display:flex;flex-wrap:wrap}
+.w-meta span+span::before{content:"·";margin-inline:.6em}
+
+.works[data-view=grid] .work{grid-column:var(--c);align-self:end}
+.works[data-view=grid] .w-no{display:block;padding-block:10px}
+.works[data-view=grid] .w-meta{margin-top:14px}
+.works[data-view=grid] h3{margin-top:6px}
+.works[data-view=grid] .w-deck{margin-top:6px;max-width:38em}
+.works[data-view=grid] .work{display:flex;flex-direction:column}
+.works[data-view=grid] .w-meta{order:3}
+.works[data-view=grid] .w-txt{order:4}
+.works[data-view=grid] .w-count{display:none}
+.works[data-view=grid] .frame img{transition:transform 1.2s var(--ease)}
+.works[data-view=grid] .work:hover .frame img{transform:scale(1.03)}
+.works[data-view=grid] .work:hover h3 span::after{transform:none}
+
+.works[data-view=index]{row-gap:0;border-bottom:1px solid var(--line)}
+.works[data-view=index] .work{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding-block:20px}
+.works[data-view=index] .hr{position:absolute;inset:0 0 auto}
+.works[data-view=index] .frame{display:none}
+.works[data-view=index] .w-no{grid-column:1/2}
+.works[data-view=index] .w-txt{grid-column:2/9}
+.works[data-view=index] .w-deck{margin-top:4px}
+.works[data-view=index] .w-meta{grid-column:9/13;justify-content:flex-end}
+.works[data-view=index] .work:hover h3 span{transform:translateX(6px)}
+.works[data-view=index] .work:hover h3 span::after{transform:none}
+.works[data-view=index] .work:hover .w-no{color:var(--accent)}
+.works.is-flip .frame{animation:wipe .9s var(--ease) calc(var(--i)*22ms) both}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+.peek{position:fixed;top:0;left:0;width:280px;aspect-ratio:4/3;z-index:60;pointer-events:none;overflow:hidden;background:#111110;clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ease);will-change:transform}
+.peek.is-on{clip-path:inset(0 0 0 0)}
+
+/* 6. 데일리 와이어 */
+.wire{background:var(--paper-2);--mute:#5F5C55}
+.wire-top{margin-top:clamp(24px,3vw,48px);align-items:end}
+.wire-top .title{grid-column:1/8}
+.wire-top .deck{grid-column:9/13;font-size:1.05rem}
+.tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 32px;margin-top:clamp(36px,4.4vw,72px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);color:var(--ink);transition:border-color .3s var(--ease)}
+.filters button:hover{border-color:var(--ink)}
+.filters [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--basalt);font-weight:500}
+.search{display:flex;align-items:center;gap:16px;flex:0 1 380px;border-bottom:1px solid var(--ink)}
+.search input{flex:1;min-width:0;height:44px;font-size:16px;outline-offset:0}
+.search input::placeholder{color:var(--mute);opacity:1}
+.search input::-webkit-search-cancel-button{cursor:pointer}
+.count{padding-block:18px 12px}
+.row{position:relative}
+.row button{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:baseline;width:100%;padding-block:17px;text-align:left}
+.row button:focus-visible{outline-offset:-2px}
+.row .d{grid-column:1/3}.row .c{grid-column:3/5}.row .t{grid-column:5/10}.row .s{grid-column:10/12}.row .a{grid-column:12/13;justify-self:end}
+.row .t{font:400 clamp(1.15rem,1.5vw,1.45rem)/1.35 var(--display-ko);letter-spacing:-.015em;transition:transform .6s var(--ease)}
+.row .a{font:400 18px/1 var(--mono-ko);color:var(--accent);clip-path:inset(0 100% 0 0);transition:clip-path .5s var(--ease)}
+.row button:hover .t,.row button:focus-visible .t{transform:translateX(6px)}
+.row button:hover .a,.row button:focus-visible .a{clip-path:inset(0 0 0 0)}
+.rows{border-bottom:1px solid var(--line)}
+.none{padding-block:56px;border-top:1px solid var(--line);color:var(--ink)}
+[hidden]{display:none!important}
+
+/* 리더 패널 */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(17,17,16,.4);opacity:0;visibility:hidden;transition:opacity var(--dur-panel) var(--ease),visibility 0s var(--dur-panel)}
+.panel{position:fixed;right:0;top:0;height:100vh;height:100dvh;width:min(520px,100%);z-index:80;background:var(--paper);border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden;transition:transform .65s var(--ease),visibility 0s .65s;display:flex;flex-direction:column}
+.reading .scrim{opacity:1;visibility:visible;transition-delay:0s}
+.reading .panel{transform:translateX(0);visibility:visible;transition-delay:0s}
+html.reading{overflow:hidden}
+.p-bar{display:flex;justify-content:space-between;align-items:center;padding-left:28px;border-bottom:1px solid var(--line)}
+.p-bar button{width:56px;height:56px;border-left:1px solid var(--line);font:400 20px/1 var(--font-mono)}
+.p-bar button:hover,.p-nav button:hover:not(:disabled){background:var(--accent);color:var(--basalt)}
+.p-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px 28px 48px}
+.p-body:focus{outline:none}
+.p-title{margin-top:20px;font:400 clamp(1.8rem,2.6vw,2.4rem)/1.25 var(--display-ko);letter-spacing:-.025em;text-wrap:balance}
+.badge{display:inline-block;margin-top:24px;padding:6px 10px;border:1px solid var(--accent);color:var(--ink)}
+.p-ex{margin-block:28px;padding-bottom:28px;border-bottom:1px solid var(--line);font-size:1.12rem;line-height:1.65;font-weight:500}
+.p-src{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.p-note{margin-top:4px;font-size:13px;color:var(--stone)}
+.p-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.p-nav button{min-height:56px;color:var(--ink)}
+.p-nav button+button{border-left:1px solid var(--line)}
+.p-nav button:disabled{color:var(--stone);opacity:.5;cursor:default}
+
+/* 7. 랩 */
+.lab-title{margin-top:clamp(24px,3vw,48px)}
+.labs{margin-top:clamp(40px,5vw,80px)}
+.lab{grid-column:span 4}
+.lab .mono{display:block;padding-block:12px clamp(28px,4vw,64px)}
+.lab h3{font:400 clamp(1.35rem,2.2vw,2.2rem)/1.12 var(--display-ko);letter-spacing:-.01em}
+.lab p{max-width:30em}
+.lab p:not(.mono){margin-top:14px;font-size:15px}
+.lab-fig{margin-top:clamp(48px,6vw,96px)}
+
+/* 8. 콜로폰 */
+.foot{padding-top:clamp(72px,9vw,144px);overflow:clip}
+.colo{padding-block:16px clamp(80px,12vw,200px);row-gap:44px}
+.colo>div{grid-column:span 3}
+.colo .mono:first-child{margin-bottom:16px}
+.colo p:not(.mono),.colo li{font-size:15px;line-height:1.7}
+.colo p.big:not(.mono){font:400 clamp(1.35rem,2.2vw,2.2rem)/1.15 var(--font-display)}
+.colo .addr{font:400 12px/1.6 var(--mono-ko);letter-spacing:.06em}
+.colo li a{display:inline-block;padding-block:5px;border-bottom:1px solid transparent}
+.colo li a:hover{border-color:var(--accent)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 24px;padding-block:14px}
+.word{font:400 clamp(3.5rem,12vw,11rem)/.84 var(--font-display);letter-spacing:-.03em;white-space:nowrap;margin-top:clamp(16px,2vw,32px);margin-bottom:-.06em}
+
+.totop{position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:45;width:48px;height:48px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 11px/1.25 var(--font-mono);letter-spacing:.04em;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .5s var(--ease),visibility 0s .5s,background-color .3s var(--ease)}
+.totop.is-on{clip-path:inset(-6px);visibility:visible;transition-delay:0s}
+.totop:hover{background:var(--accent);color:var(--basalt)}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+@media (max-width:1000px){
+  .story-l{grid-column:1/-1}.story-r{grid-column:1/-1;margin-top:56px}
+  .mg-top>*,.mg-top .deck{grid-column:4/13}
+  .mg-spec,.mg-body{grid-column:4/13}.mg-body{margin-top:48px}
+  .works[data-view=index] .w-txt{grid-column:2/8}.works[data-view=index] .w-meta{grid-column:8/13}
+  .row .d{grid-column:1/4}.row .c{grid-column:4/7}.row .s{grid-column:7/12}.row .t{grid-column:1/12;grid-row:2;margin-top:4px}.row .a{grid-row:2}
+  .colo>div{grid-column:span 6}
+}
+@media (max-width:700px){
+  :root{--gutter:20px;--head:78px;--anchor:78px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid>*,.mg-top>*,.mg-top .deck,.wire-top .title,.wire-top .deck{grid-column:1/-1}
+  .top .wrap,.top.is-small .wrap{height:var(--head);flex-wrap:wrap;gap:0;align-content:center}
+  .top nav{order:3}
+  .issue i{display:block}
+  .plate{grid-column:1/-1!important}
+  .top nav{width:100%;justify-content:space-between;gap:8px;margin-top:2px}
+  .top nav a{font-size:10.5px;letter-spacing:.08em}
+  .mast{align-items:flex-end}
+  .mast h1 .cv{display:block}
+  .mast h1 span span{display:block}
+  .story-r{margin-top:56px}
+  .sp-r{margin-top:48px}
+  .mg-num{position:static}
+  .mg-num span{position:static;margin-bottom:28px}
+  .mg-body{margin-top:48px}
+  .works[data-view=grid] .work{grid-column:1/-1}
+  .works[data-view=index] .work{padding-block:13px;row-gap:2px}
+  .works[data-view=index] .w-no{grid-column:1/2;grid-row:1}
+  .works[data-view=index] .w-txt{grid-column:1/-1;grid-row:1;padding-left:40px}
+  .works[data-view=index] .w-meta{grid-column:1/-1;grid-row:2;padding-left:40px;justify-content:flex-start;font-size:10.5px;letter-spacing:.08em}
+  .works[data-view=index] .w-deck{display:none}
+  .wire-top .deck{margin-top:20px}
+  .filters button{padding-inline:12px}
+  .search{flex:1 1 100%}
+  .row button{display:flex;flex-wrap:wrap;gap:2px 14px;padding-block:15px}
+  .row .d,.row .c,.row .s{font-size:10.5px;letter-spacing:.08em}
+  .row .t{order:4;flex:1 1 100%;margin-top:4px;padding-right:28px}
+  .row .a{position:absolute;right:0;bottom:20px;clip-path:none}
+  .p-bar{padding-left:20px}.p-body{padding-inline:20px}
+  .lab+.lab{margin-top:44px}
+  .lab .mono{padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+@media print{.js .cv{clip-path:none!important}.js .hr::before{transform:none!important}.top,.totop,.grain,.progress,.peek{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#cover-page">FORM &amp; TIDE</a>
+    <nav aria-label="주요 섹션">
+      <a class="mono" href="#archive">Archive</a>
+      <a class="mono" href="#wire">Daily Wire</a>
+      <a class="mono" href="#monograph">Monographs</a>
+      <a class="mono" href="#lab">Lab</a>
+    </nav>
+    <span class="mono kst">05:00 KST</span>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="cover-page" aria-labelledby="masthead">
+  <div class="wrap" data-rv>
+    <p class="issue mono"><span class="cv lr"><b>ISSUE 01 · WINTER 2026</b> · <i>JEJU 33.4996° N, 126.5312° E</i></span></p>
+    <div class="hr"></div>
+    <div class="mast">
+      <h1 id="masthead"><span class="cv"><span>FORM &amp;</span> <span>TIDE</span></span></h1>
+      <span class="num cv" style="--i:3" aria-hidden="true">01</span>
+    </div>
+  </div>
+  <figure data-rv>
+    <div class="frame r169 cover-img cv" style="--i:4"><img src="./assets/hero-jeju.jpg" width="1920" height="1080" loading="eager" fetchpriority="high" alt="해질녘 제주의 현무암 돌담과 노출 콘크리트 주택, 반영 연못 너머로 보이는 한라산 실루엣"></div>
+    <figcaption class="wrap mono cap">COVER — BASALT HORIZON, JEJU / 16:9</figcaption>
+  </figure>
+  <div class="wrap grid story">
+    <div class="story-l" data-rv style="margin-top:clamp(40px,5vw,80px)">
+      <p class="mono">Cover Story</p>
+      <h2 class="title"><span class="cv">The Basalt Horizon — Living with Stone, Light and Tide</span></h2>
+      <p class="deck">섬의 집은 돌담에서 시작해 수평선에서 끝난다. 창간호는 검은 돌과 회색 벽 사이, 하루 두 번 물이 드나드는 자리에서 산다는 일을 묻는다.</p>
+      <a class="go mono" href="#cover">Read Cover Issue ↓</a>
+    </div>
+    <nav class="story-r" aria-label="이번 호 수록물" style="margin-top:clamp(40px,5vw,80px)">
+      <p class="mono">Issue Index 01–05</p>
+      <ol class="index-list">
+        <li><a href="#cover"><span class="mono">01</span><span class="t">The Basalt Horizon</span><span class="mono">Cover</span></a></li>
+        <li><a href="#monograph"><span class="mono">02</span><span class="t">Stone that Remembers Fire</span><span class="mono">Monograph</span></a></li>
+        <li><a href="#archive"><span class="mono">03</span><span class="t">Selected Works</span><span class="mono">Archive</span></a></li>
+        <li><a href="#wire"><span class="mono">04</span><span class="t">Headlines at Five</span><span class="mono">Wire</span></a></li>
+        <li><a href="#lab"><span class="mono">05</span><span class="t">Mass, Image, Code</span><span class="mono">Lab</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section id="cover" aria-labelledby="cover-h">
+  <div class="wrap">
+    <div class="hr" data-rv></div>
+    <div class="sec-head"><p class="mono"><b>01</b> — Cover Story</p><p class="mono">Essay / Jeju</p></div>
+    <div class="grid spread" style="padding-bottom:clamp(72px,9vw,144px)">
+      <div class="sp-l">
+        <h2 class="title" id="cover-h" data-rv><span class="cv">돌은 어둠을 쌓고</span><span class="cv" style="--i:2">콘크리트는 빛을 받는다</span></h2>
+        <figure class="fig" data-rv>
+          <div class="frame r32 cv lr"><img src="./assets/concrete-light.jpg" width="1500" height="1000" loading="lazy" alt="노출 콘크리트 복도 바닥과 벽을 가로지르는 사선의 빛"></div>
+          <figcaption class="mono cap">Fig. 1 — Corridor, one ray / 3:2</figcaption>
+        </figure>
+        <p class="quote" data-rv><span class="cv" style="display:block">제주에서 벽은 바람을 막는 물건이 아니라, 바람을 잘게 나누는 물건이다.</span></p>
+      </div>
+      <div class="sp-r">
+        <p class="deck">구멍 난 돌과 매끈한 벽이 한 집에서 만날 때, 그 사이를 채우는 것은 시간이다.</p>
+        <div class="prose drop">
+          <p>제주의 돌담에는 틈이 있다. 석공은 돌과 돌 사이를 메우지 않는다. 바람이 지나갈 자리를 남겨 두어야 담이 넘어지지 않기 때문이다. 멀리서 보면 검은 선 하나로 이어지지만, 가까이 다가서면 그 선은 수백 개의 작은 창으로 풀린다. 섬의 건축은 오래전부터 막는 법보다 흘려보내는 법을 먼저 익혔다.</p>
+          <p>노출 콘크리트는 정반대의 재료처럼 보인다. 이음매 없이 부어 굳힌 벽에는 바람이 들 틈이 없다. 그러나 거푸집을 떼어 낸 표면에는 널의 결과 못 자국, 붓던 날의 습도가 그대로 남는다. 현무암이 불의 기억을 구멍으로 간직한다면, 콘크리트는 물의 기억을 얼룩으로 간직한다. 두 재료를 나란히 세우면 서로 다른 속도로 늙어 가는 두 개의 시계가 된다.</p>
+          <p>오후 네 시, 겨울 해가 낮아지면 복도에 빛줄기 하나가 들어온다. 매끈한 벽에서는 칼로 자른 듯 곧던 선이 돌담에 닿는 순간 부서진다. 같은 빛이 재료를 만나 전혀 다른 문장이 되는 것이다. 좋은 평면은 이 한 줄기가 언제, 어느 벽에서 멈출지를 미리 정해 둔다.</p>
+          <p>그리고 바다가 있다. 물은 하루 두 번 들고, 두 번 난다. 만조의 해안선에 맞춰 놓은 의자는 간조가 되면 바다에서 멀어진다. 섬에 짓는다는 것은 움직이는 경계 옆에 움직이지 않는 것을 놓는 일이다. 그래서 이곳의 집은 수평선을 소유하려 하지 않는다. 다만 돌 한 줄을 낮게 쌓고, 물이 돌아올 자리를 비워 둔다.</p>
+        </div>
+        <figure class="fig" data-rv>
+          <div class="frame r32 cv"><img src="./assets/tide-basalt.jpg" width="1500" height="1000" loading="lazy" alt="간조에 드러난 검은 현무암 해안과 콘크리트 방파제"></div>
+          <figcaption class="mono cap">Fig. 2 — Low tide, breakwater / 3:2</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="monograph" class="dark mg" aria-labelledby="mono-h">
+  <div class="mg-num" aria-hidden="true"><div class="wrap" style="height:100%"><span>01</span></div></div>
+  <div class="wrap grid mg-top" data-rv>
+    <p class="mono">Monograph — 01 / Material</p>
+    <h2 class="title" id="mono-h"><span class="cv">Stone that</span><span class="cv" style="--i:2">Remembers Fire</span></h2>
+    <p class="deck">용암이 식는 동안 빠져나간 기체가 돌 안에 방을 남겼다. 현무암의 구멍은 결손이 아니라 기록이다.</p>
+  </div>
+  <figure class="mg-img" data-rv>
+    <div class="frame r32 cv lr"><img src="./assets/monograph-basalt.jpg" width="1500" height="1000" loading="lazy" alt="사선 햇빛이 스치는 어두운 다공질 현무암 벽의 클로즈업"></div>
+    <figcaption class="wrap"><span class="grid"><span class="mono cap plate">Plate 01 — Vesicular basalt, raking light / 3:2</span></span></figcaption>
+  </figure>
+  <div class="wrap grid mg-low">
+    <div class="mg-spec">
+      <p class="mono">Specification</p>
+      <table class="spec">
+        <tr><th scope="row" class="mono">Material</th><td class="mono">다공질 현무암</td></tr>
+        <tr><th scope="row" class="mono">Origin</th><td class="mono">JEJU</td></tr>
+        <tr><th scope="row" class="mono">Finish</th><td class="mono">자연할석</td></tr>
+        <tr><th scope="row" class="mono">Note</th><td class="mono">기공 구조</td></tr>
+      </table>
+    </div>
+    <div class="mg-body prose">
+      <p>현무암은 땅 위로 흘러나온 용암이 식어 굳은 돌이다. 압력에서 풀려난 기체는 거품이 되어 위로 오르고, 표면이 먼저 굳으면 그 안에 갇힌다. 제주의 돌에 난 크고 작은 구멍은 그때의 거품이 남긴 윤곽이다. 손끝으로 벽을 더듬으면 액체였던 시간이 만져진다.</p>
+      <p>자연할석은 이 기록을 지우지 않는 마감이다. 톱으로 켜면 면은 고르지만 구멍은 단면으로만 남는다. 결을 따라 쪼갠 돌은 앞뒤로 두께가 다르고, 튀어나온 자리마다 짧은 그림자를 만든다. 그래서 할석 벽은 도면보다 깊다. 해가 옆에서 들 때 벽은 평면이기를 그만두고 지형이 된다.</p>
+      <p>다루기 쉬운 재료는 아니다. 구멍은 빗물을 머금고, 바닷가에서는 소금기까지 받아들인다. 뒤편의 배수층과 줄눈의 깊이를 함께 설계하지 않으면 돌은 금세 얼룩진다. 불에서 태어난 돌을 물 옆에 세우는 일, 이 재료의 설계는 언제나 그 모순을 어떻게 말릴 것인가에서 시작한다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="archive" class="section" aria-labelledby="arc-h">
+  <div class="wrap">
+    <div class="hr" data-rv></div>
+    <div class="sec-head arc-head">
+      <p class="mono"><b>Archive</b> — Selected Works</p>
+      <div class="toggle" role="tablist" aria-label="아카이브 보기 방식">
+        <button class="mono" role="tab" id="tab-grid" data-v="grid" aria-selected="true" aria-controls="works-panel">Grid</button>
+        <button class="mono" role="tab" id="tab-index" data-v="index" aria-selected="false" aria-controls="works-panel" tabindex="-1">Index</button>
+      </div>
+    </div>
+    <h2 class="title arc-title" id="arc-h" data-rv><span class="cv">Eight works, two ways to read</span></h2>
+    <div role="tabpanel" id="works-panel" aria-labelledby="tab-grid"><ul class="grid works" id="works" data-view="grid"></ul></div>
+  </div>
+</section>
+
+<section id="wire" class="wire section" aria-labelledby="wire-h">
+  <div class="wrap">
+    <div class="hr" data-rv></div>
+    <div class="sec-head"><p class="mono"><b>Daily Wire</b> — Archive 24</p><p class="mono">05:00 KST</p></div>
+    <div class="grid wire-top">
+      <h2 class="title" id="wire-h" data-rv><span class="cv">Headlines at Five</span></h2>
+      <p class="deck" lang="en">Public headlines &amp; field notes on architecture, material and tide. Auto-collected 05:00 KST.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+      <label class="search"><span class="mono">Search</span><input type="search" id="q" placeholder="제목, 발췌, 출처" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="mono count" id="count" role="status"></p>
+    <ul class="rows" id="rows"></ul>
+    <p class="mono none" id="none" hidden>NO ENTRIES — TRY ANOTHER TERM.</p>
+  </div>
+</section>
+
+<section id="lab" class="section" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="hr" data-rv></div>
+    <div class="sec-head"><p class="mono"><b>Lab</b> / Method</p><p class="mono">Tools behind the pages</p></div>
+    <h2 class="title lab-title" id="lab-h" data-rv><span class="cv">Mass, Image, Code</span></h2>
+    <div class="grid labs">
+      <article class="lab" data-rv><div class="hr"></div><span class="mono">01</span><h3><span class="cv" style="display:block">Parametric Massing</span></h3><p class="mono" style="padding:8px 0 0">Rhino · Grasshopper</p><p>대지의 조건을 변수로 옮기고 매스를 여러 번 다시 세운다. 바람길과 일조, 시선의 높이를 바꿔 가며 형태가 버티는 범위를 찾는다.</p></article>
+      <article class="lab" data-rv><div class="hr"></div><span class="mono">02</span><h3><span class="cv" style="display:block;--i:1">AI Visualization</span></h3><p class="mono" style="padding:8px 0 0">Light · Texture · Season</p><p>같은 장면을 다른 시간과 날씨로 그려 본다. 완성된 답을 얻기보다 아직 말로 옮기지 못한 분위기를 꺼내 놓고 고르는 과정이다.</p></article>
+      <article class="lab" data-rv><div class="hr"></div><span class="mono">03</span><h3><span class="cv" style="display:block;--i:2">Code &amp; Structure Automation</span></h3><p class="mono" style="padding:8px 0 0">Script · Check · Repeat</p><p>반복되는 검토와 도면 정리를 스크립트에 맡긴다. 기계가 세는 동안 사람은 벽의 두께와 창의 위치를 한 번 더 의심한다.</p></article>
+    </div>
+    <figure class="lab-fig" data-rv>
+      <div class="frame r169 cv"><img src="./assets/lab-atelier.jpg" width="1600" height="1200" loading="lazy" alt="흰 매스 모형과 도구가 놓인 스튜디오 책상"></div>
+      <figcaption class="mono cap">Desk with a white model / 16:9 crop</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer id="colophon" class="dark foot">
+  <div class="wrap">
+    <div class="hr" data-rv></div>
+    <div class="grid colo">
+      <div><p class="mono">Published</p><p class="big">ISSUE 01 · WINTER 2026</p><p class="mono" style="margin-top:16px">Daily Auto-Digest 05:00 KST · Curated Notes</p></div>
+      <div><p class="mono">Editorial Policy</p><p>필자와 편집자는 이름을 밝히지 않는다. 뉴스는 공개 피드의 제목과 요약만 다루며, 원문의 권리는 각 매체에 있다.</p></div>
+      <div><p class="mono">Index</p><ul><li><a href="#cover">Cover Story</a></li><li><a href="#monograph">Monographs</a></li><li><a href="#archive">Archive</a></li><li><a href="#wire">Daily Wire</a></li><li><a href="#lab">Lab / Method</a></li></ul></div>
+      <div><p class="mono">Contact</p><p class="addr">DESK@FORMANDTIDE.JOURNAL</p><p class="mono" style="margin-top:8px">Placeholder address</p></div>
+    </div>
+    <div class="hr" data-rv></div>
+    <div class="legal mono"><span>© 2026 FORM &amp; TIDE — JEJU</span><span>33.4996° N, 126.5312° E</span></div>
+    <p class="word" data-rv><span class="cv">FORM &amp; TIDE</span></p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="맨 위로 이동">TOP ↑</button>
+<div class="peek" id="peek" aria-hidden="true"><img src="./assets/hero-jeju.jpg" width="280" height="210" loading="lazy" alt=""></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="p-title" inert>
+  <div class="p-bar"><p class="mono">Daily Wire — <span id="p-pos"></span></p><button type="button" id="p-close" aria-label="기사 닫기">✕</button></div>
+  <div class="p-body" id="p-body" tabindex="-1">
+    <p class="mono" id="p-meta"></p>
+    <h2 class="p-title" id="p-title"></h2>
+    <p class="mono badge">SAMPLE ENTRY — 공개 RSS 24건 규격 예시</p>
+    <p class="p-ex" id="p-ex"></p>
+    <div class="prose" id="p-text"></div>
+    <p class="mono p-src" id="p-src"></p>
+    <p class="p-note">형식을 보이기 위해 쓴 예시 글이며, 해당 매체가 실제로 보도한 내용이 아닙니다.</p>
+  </div>
+  <div class="p-nav"><button type="button" class="mono" id="p-prev">← 이전 기사</button><button type="button" class="mono" id="p-next">다음 기사 →</button></div>
+</aside>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pad = n => String(n).padStart(2, '0');
+
+/* 아카이브 8건. c는 그리드 뷰의 컬럼 위치, r은 이미지 비율입니다. */
+const WORKS = [
+  { t:'The Basalt Horizon', k:'House', p:'Jeju', y:2026, img:'hero-jeju.jpg', c:'1/8', r:'r32', w:1920, h:1080, x:'돌담의 높이를 수평선에 맞춘 집. 연못이 산의 윤곽을 한 번 더 그린다.', a:'해질녘 현무암 돌담과 콘크리트 주택, 반영 연못과 한라산 실루엣' },
+  { t:'Courtyard of Timber and Stone', k:'Housing', p:'Seogwipo', y:2026, img:'project-seoho.jpg', c:'8/13', r:'r43', w:1600, h:1200, x:'여러 세대가 하나의 안뜰을 나눠 쓴다. 나무는 위에서, 돌은 아래에서 만난다.', a:'목재와 돌로 마감한 다세대 주택의 안뜰' },
+  { t:'Gate of Stone, House of Pine', k:'House', p:'Jeju', y:2025, img:'project-doryeon.jpg', c:'1/6', r:'r43', w:1600, h:1200, x:'대문을 여는 순간 소나무가 먼저 보인다. 집은 그 뒤로 한 걸음 물러난다.', a:'현무암 대문담과 소나무가 서 있는 주택' },
+  { t:'Concrete Lobby, Morning Light', k:'Commercial', p:'Seoul', y:2025, img:'project-cheongdam.jpg', c:'6/13', r:'r43', w:1600, h:1200, x:'오전 한때만 빛이 드는 로비. 상가의 얼굴을 유리가 아니라 벽이 맡는다.', a:'노출 콘크리트 상가 파사드와 유리 로비' },
+  { t:'Table with a White Model', k:'Studio', p:'Jeju', y:2025, img:'lab-atelier.jpg', c:'1/5', r:'r43', w:1600, h:1200, x:'손바닥만 한 흰 덩어리로 시작한 하루의 기록.', a:'흰 매스 모형이 놓인 스튜디오 책상' },
+  { t:'Wall against Tide', k:'Essay', p:'Jeju', y:2026, img:'tide-basalt.jpg', c:'6/13', r:'r32', w:1500, h:1000, x:'물이 빠진 뒤에야 벽의 발치가 드러난다. 방파제와 갯바위가 나눠 가진 오후.', a:'간조의 검은 현무암 해안과 콘크리트 방파제' },
+  { t:'Corridor in One Ray', k:'Material', p:'Jeju', y:2026, img:'concrete-light.jpg', c:'1/8', r:'r32', w:1500, h:1000, x:'복도를 가로지르는 빛 한 줄이 벽의 결을 읽어 준다.', a:'노출 콘크리트 복도에 든 사선의 빛' },
+  { t:'Vesicular', k:'Monograph', p:'Jeju', y:2026, img:'monograph-basalt.jpg', c:'9/13', r:'r32', w:1500, h:1000, x:'구멍의 크기로 용암이 식은 속도를 짐작하는 재료 노트.', a:'다공질 현무암 벽의 클로즈업' }
+];
+
+const DZ='Dezeen', AD='ArchDaily', DB='designboom', AM='AEC Magazine', FT='FORM & TIDE';
+/* 데일리 와이어 16건. 모두 형식을 보이기 위한 샘플 글입니다. */
+const WIRE = [
+  { c:'COMPETITION', d:'2026.12.24', s:DZ, t:"베니스 비엔날레 한국관, '돌과 물' 주제 공모 착수", x:'무거운 재료와 흐르는 재료를 한 전시장에 놓는 방법을 묻는 공모가 시작됐다.', b:['주제는 두 단어뿐이다. 돌과 물. 공모 요강은 두 재료를 상징으로 다루지 말고, 실제 무게와 수분을 가진 물질로 전시장에 들일 것을 요구한다.','참가 팀은 운송과 철거까지 포함한 재료의 이동 경로를 함께 제출해야 한다. 전시가 끝난 뒤 돌이 어디로 돌아가는지가 심사의 한 축이 된다.','작은 전시관에서 물을 다루는 일은 늘 까다로웠다. 이번 공모는 그 제약을 피할 조건이 아니라 출발점으로 삼는다.'] },
+  { c:'COMPETITION', d:'2026.12.23', s:AD, t:'서귀포 구도심 재생 국제공모, 12개 팀 본선 진출', x:'철거보다 연결을 택한 제안들이 본선 명단의 다수를 차지했다.', b:['대상지는 항구와 오래된 상가 골목 사이의 경사지다. 본선에 오른 12개 팀은 대부분 새 건물을 세우기보다 끊어진 계단과 빈 점포를 잇는 데 면적을 썼다.','심사평은 "골목의 폭을 지킨 안"이 좋은 점수를 받았다고 전한다. 차로를 넓히는 대신 그늘과 앉을 자리를 늘린 계획이 눈에 띈다.','본선 팀은 주민 설명회를 거쳐 최종안을 다듬는다. 설계의 완성도만큼 단계별 실행 순서가 당락을 가를 전망이다.'] },
+  { c:'COMPETITION', d:'2026.12.21', s:DB, t:'현무암 채석장을 품은 기념관, 아이슬란드 공모 1등안', x:'파낸 자리를 메우지 않고 그대로 전시실로 삼은 안이 1등에 올랐다.', b:['당선안은 건물이라기보다 지붕에 가깝다. 채석장의 깎인 벽이 전시실의 벽이 되고, 얇은 콘크리트 판 하나가 그 위를 덮는다.','방문객은 돌을 캐던 경사로를 따라 내려간다. 아래로 갈수록 하늘은 좁아지고, 벽에 남은 천공 자국은 또렷해진다.','채굴의 흔적을 지우지 않겠다는 태도가 이 안의 핵심이다. 풍경의 상처를 가장 정직한 전시물로 남겼다.'] },
+  { c:'COMPETITION', d:'2026.12.19', s:AM, t:'부산 항만 창고 리노베이션 공모, 구조 보존 조건 눈길', x:'기존 기둥과 트러스를 남기는 것이 참가 조건으로 명시됐다.', b:['공모 지침은 기존 골조의 보존을 권장이 아니라 조건으로 못 박았다. 참가자는 보강이 필요한 부재와 그대로 쓸 부재를 구분한 구조 도면을 내야 한다.','주최 측은 점군 스캔 데이터를 함께 제공한다. 오래된 창고의 처짐과 기울기가 설계의 기준선이 되는 셈이다.','보존 범위가 명확해지면 견적의 불확실성도 줄어든다. 리노베이션 공모가 디자인 경쟁에서 기술 검토의 장으로 옮겨 가는 흐름을 보여 준다.'] },
+  { c:'MATERIAL', d:'2026.12.24', s:AD, t:'노출 콘크리트 거푸집 결, 30년 뒤의 표정', x:'준공 사진 속 매끈한 벽은 비와 이끼를 만나 다른 얼굴이 됐다.', b:['세월이 지난 노출 콘크리트를 다시 찾아가면 두 종류의 벽을 만난다. 물길을 계산한 벽과 그렇지 않은 벽이다.','널 거푸집의 결은 의외로 오래 남는다. 얕은 홈을 따라 빗물이 흐르며 결을 더 진하게 새긴 곳도 있다. 반면 평활한 면은 작은 얼룩에도 쉽게 표정이 흐트러진다.','오래된 벽이 알려 주는 것은 단순하다. 마감의 수명은 표면이 아니라 처마와 물끊기의 깊이에서 정해진다.'] },
+  { c:'MATERIAL', d:'2026.12.22', s:AM, t:'다공성 현무암의 단열 성능을 다시 재다', x:'구멍이 많다고 모두 따뜻한 돌은 아니라는 점에서 측정은 출발한다.', b:['기공이 많은 돌은 단열에 유리하다는 통념이 있다. 이번 검토는 기공의 양보다 서로 이어져 있는지, 그리고 물을 머금었는지를 함께 살핀다.','마른 상태에서는 공기가 열의 이동을 늦춘다. 그러나 구멍에 물이 차면 이점은 빠르게 사라진다. 외장재로 쓸 때 배수와 통기층이 빠질 수 없는 이유다.','결론은 신중하다. 현무암은 단열재를 대신하는 재료가 아니라, 잘 말린 벽체 안에서 제 몫을 하는 외피로 보는 편이 옳다.'] },
+  { c:'MATERIAL', d:'2026.12.20', s:DB, t:'제주 석공의 이음 — 모르타르 없는 돌쌓기', x:'붙이지 않고 물리는 기술이 바람 많은 섬의 담을 세운다.', b:['석공은 돌을 들기 전에 한참 바라본다. 앉을 자리를 찾는 시간이다. 큰 돌의 오목한 곳에 다음 돌의 볼록한 곳을 물리면 접착제 없이도 담은 선다.','틈은 실수가 아니다. 바람이 빠져나갈 길이며, 힘이 한곳에 몰리지 않게 하는 여유다. 무너진 자리도 같은 돌로 다시 쌓을 수 있다.','도면으로 옮기기 어려운 이 기술을 기록하려는 시도가 이어지고 있다. 다만 마지막 판단은 여전히 손에 남는다.'] },
+  { c:'MATERIAL', d:'2026.12.18', s:DZ, t:'탄소 낮춘 시멘트, 유럽 공공발주 첫 적용', x:'시험실에 머물던 배합이 공공건물의 기초로 자리를 옮겼다.', b:['저탄소 시멘트의 과제는 늘 성능보다 신뢰였다. 초기 강도가 더디게 오르는 배합을 누가 먼저 쓸 것인가의 문제다.','이번 발주는 공정표를 바꾸는 방식으로 답한다. 거푸집을 떼는 시점을 늦추고, 하중이 늦게 걸리는 부위부터 새 배합을 적용한다.','재료를 바꾸는 일이 결국 일정을 바꾸는 일임을 보여 주는 사례다. 민간 현장으로 번지려면 느린 공정의 비용을 누가 부담할지가 남는다.'] },
+  { c:'TIDE', d:'2026.12.23', s:DB, t:'조위가 바꾼 해안 산책로 — 만조선을 피한 데크 설계', x:'물이 가장 높이 오르는 선을 먼저 그리고, 그 바깥에 길을 놓았다.', b:['산책로는 곧게 뻗지 않는다. 만조선이 안으로 파고든 곳에서는 길도 함께 물러난다. 평면에 그려진 굴곡은 장식이 아니라 물의 기록이다.','데크 아래는 비워 두었다. 파도가 들이쳐도 갇히지 않고 빠져나가며, 바위틈의 생물도 원래 자리를 지킨다.','하루에 두 번, 산책로는 바다 위의 다리가 되었다가 갯바위 옆의 난간이 된다. 같은 길이 시간에 따라 두 개의 풍경을 가진다.'] },
+  { c:'TIDE', d:'2026.12.21', s:AD, t:'제주 해변 침식, 10년 새 평균 1.2m 후퇴', x:'해안선을 고정된 경계로 그려 온 도면이 다시 검토대에 올랐다.', b:['해변은 매년 조금씩 다른 자리에 있다. 모래는 겨울에 쓸려 나갔다가 여름에 돌아오지만, 돌아오는 양이 줄면 선은 뒤로 물러난다.','호안과 방파제가 한쪽을 지키는 동안 옆 해변의 모래가 빠지는 일도 생긴다. 구조물 하나의 영향을 대지 경계 안에서만 볼 수 없는 까닭이다.','설계자에게 남는 질문은 거리다. 지금의 해안선이 아니라 건물의 수명이 끝날 때의 해안선에서 얼마나 떨어져 지을 것인가.'] },
+  { c:'TIDE', d:'2026.12.17', s:AM, t:'바닷바람과 염해 — 해안 건축 마감재의 내구성', x:'같은 금속도 비를 맞는 면보다 처마 밑에서 먼저 녹슨다.', b:['소금기는 바람을 타고 내륙으로 들어온다. 비에 씻기는 외벽보다 씻기지 않는 처마 밑과 뒷면에 더 오래 쌓인다.','그래서 해안의 마감재는 등급표만으로 고를 수 없다. 물로 헹굴 수 있는 면인지, 서로 다른 금속이 맞닿는지, 고정 철물을 교체할 수 있는지를 함께 따져야 한다.','유지관리 계획은 준공 뒤의 문서가 아니다. 호스가 닿는 위치와 점검구의 크기까지 설계 도면에 들어가야 할 정보다.'] },
+  { c:'TIDE', d:'2026.12.15', s:DZ, t:'바람이 남긴 줄무늬 — 제주 해안의 풍식 지형', x:'모래와 소금을 실은 바람이 바위에 가는 선을 새겨 왔다.', b:['해안의 바위 앞에 서면 줄무늬가 보인다. 바람이 모래를 실어 나르며 무른 층을 먼저 깎고, 단단한 층을 남긴 결과다.','줄의 방향은 섬에 부는 바람의 방향과 닮았다. 지형이 곧 기상 기록인 셈이다.','건축가들이 이 표면에서 배우는 것은 무늬가 아니라 순서다. 무엇이 먼저 닳고 무엇이 남는지 알면, 벽이 늙는 방식도 그려 볼 수 있다.'] },
+  { c:'ESSAY', d:'2026.12.22', s:"The Architect's Newspaper", t:'빛은 벽을 어떻게 나누는가 — 콘크리트 틈새의 각도', x:'벽을 가르는 것은 틈의 폭이 아니라 틈이 기운 각도다.', b:['좁은 틈으로 든 빛은 벽을 둘로 나눈다. 밝은 쪽과 어두운 쪽이 아니라, 지금과 조금 전으로. 선은 가만히 있는 것처럼 보이지만 쉬지 않고 옮겨 간다.','틈을 비스듬히 내면 빛은 하루 중 짧은 시간에만 들어온다. 그 시간이 귀해지는 만큼 벽은 오래 기다리는 표면이 된다.','도면에서 각도는 숫자 하나다. 방 안에서는 사람이 고개를 드는 시각이 된다.'] },
+  { c:'ESSAY', d:'2026.12.20', s:'FORM & TIDE Desk', t:'작은 모형이 먼저 말을 건다', x:'설명이 필요 없는 모형은 대개 책상 위에서 가장 작다.', b:['큰 모형은 설득하려 하고, 작은 모형은 질문한다. 손바닥에 올라가는 흰 덩어리에는 창도 재료도 없다. 그래서 사람들은 저마다 다른 집을 본다.','책상 위에 며칠 두면 모형은 스스로 약점을 드러낸다. 돌려놓고 싶은 방향이 생기고, 자꾸 손이 가는 모서리가 생긴다.','말이 막힐 때 우리는 종이를 접는다. 대개는 모형이 먼저 말을 건다.'] },
+  { c:'ESSAY', d:'2026.12.18', s:FT, t:'돌은 기억한다 — 화산석의 시간', x:'식은 용암의 구멍마다 한때 뜨거웠던 공기의 모양이 남아 있다.', b:['돌을 오래된 것이라고 말할 때 우리는 흔히 정지를 떠올린다. 그러나 화산석을 들여다보면 온통 움직임이다. 흐르다 멈춘 결, 오르다 갇힌 거품.','집을 짓는 사람은 그 시간의 맨 끝에 잠시 끼어든다. 돌을 옮기고, 앉히고, 물러난다.','벽이 무너져도 돌은 남는다. 다음 사람이 다시 쌓을 것이다. 재료가 건축보다 오래 산다는 사실은 때로 위로가 된다.'] },
+  { c:'ESSAY', d:'2026.12.16', s:FT, t:'매일 아침 다섯 시, 뉴스레터를 접는 일', x:'밤사이 도착한 제목들 가운데 하루를 건널 몇 줄만 남긴다.', b:['다섯 시의 바다는 소리로만 있다. 그 시간에 밤새 모인 제목을 읽는다. 대부분은 빠르고, 몇 개는 오래 남는다.','남기는 기준은 크지 않다. 재료의 이름이 나오는가. 누군가의 손이 보이는가. 내일 읽어도 괜찮은가.','창이 밝아지면 편지를 접는다. 보내는 일보다 덜어 내는 일이 길었던 아침일수록 글은 가볍게 떠난다.'] }
+].sort((a, b) => b.d.localeCompare(a.d));
+
+const esc = s => s.replace(/[&<>"']/g, m => '&#' + m.charCodeAt(0) + ';');
+
+/* 리빌 */
+const io = new IntersectionObserver(list => {
+  for (const e of list) {
+    if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
+    reveal(e.target);
+  }
+}, { rootMargin: '0px 0px -8% 0px' });
+function reveal(el) {
+  io.unobserve(el);
+  if (el.classList.contains('is-in')) return;
+  el.classList.add('is-in');
+  setTimeout(() => el.classList.add('is-open'), 2000);
+}
+
+/* 아카이브 */
+const works = $('works');
+works.innerHTML = WORKS.map((w, i) => `
+<li class="work" data-rv style="--i:${i};--c:${w.c}">
+  <div class="hr"></div>
+  <span class="mono w-no">${pad(i + 1)}</span>
+  <div class="frame ${w.r} cv${i % 2 ? '' : ' lr'}" style="--i:${i % 2}"><img src="./assets/${w.img}" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.a)}"></div>
+  <div class="w-txt"><h3><span>${esc(w.t)}</span></h3><p class="w-deck">${esc(w.x)}</p></div>
+  <p class="mono w-meta"><span>${w.k}</span><span>${w.p}</span><span>${w.y}</span><span class="w-count">${pad(i + 1)}/${pad(WORKS.length)}</span></p>
+</li>`).join('');
+
+const items = [...works.children];
+const tabs = [...document.querySelectorAll('.toggle [role=tab]')];
+let flipTimer;
+function setView(v) {
+  if (works.dataset.view === v) return;
+  const first = items.map(el => el.getBoundingClientRect());
+  clearTimeout(flipTimer);
+  items.forEach(el => { reveal(el); el.classList.add('is-open'); el.style.transition = 'none'; el.style.transform = ''; });
+  works.dataset.view = v;
+  works.classList.remove('is-flip');
+  tabs.forEach(t => { const on = t.dataset.v === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  $('works-panel').setAttribute('aria-labelledby', 'tab-' + v);
+  hidePeek();
+  if (reduced.matches) { items.forEach(el => { el.style.transition = ''; }); return; }
+  const last = items.map(el => el.getBoundingClientRect());
+  items.forEach((el, i) => { el.style.transform = `translate(${first[i].left - last[i].left}px,${first[i].top - last[i].top}px)`; });
+  works.offsetHeight;
+  works.classList.add('is-flip');
+  items.forEach(el => {
+    el.style.transition = 'transform var(--dur-view) var(--ease) calc(var(--i)*22ms)';
+    el.style.transform = 'translate(0,0)';
+  });
+  flipTimer = setTimeout(() => {
+    items.forEach(el => { el.style.transition = el.style.transform = ''; });
+    works.classList.remove('is-flip');
+  }, 1200);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => setView(t.dataset.v));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const n = tabs[(i + 1) % tabs.length];
+    n.focus(); setView(n.dataset.v);
+  });
+});
+
+/* 인덱스 뷰의 마우스 추적 썸네일 */
+const peek = $('peek'), peekImg = peek.firstElementChild;
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+let tx = 0, ty = 0, px = 0, py = 0, peekRaf = 0, peekOn = false;
+function hidePeek() { peekOn = false; peek.classList.remove('is-on'); }
+function drawPeek() {
+  const k = reduced.matches ? 1 : 0.14;
+  px += (tx - px) * k; py += (ty - py) * k;
+  peek.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
+  peekRaf = peekOn || Math.abs(tx - px) + Math.abs(ty - py) > .5 ? requestAnimationFrame(drawPeek) : 0;
+}
+works.addEventListener('mousemove', e => {
+  if (!fine.matches || works.dataset.view !== 'index') return;
+  const row = e.target.closest('.work');
+  if (!row) return;
+  tx = Math.max(8, Math.min(e.clientX + 24, root.clientWidth - 288));
+  ty = Math.max(8, Math.min(e.clientY + 24, innerHeight - 218));
+  const src = './assets/' + WORKS[items.indexOf(row)].img;
+  if (peekImg.getAttribute('src') !== src) { peekImg.classList.remove('is-missing'); peekImg.src = src; }
+  if (!peekOn) { peekOn = true; px = tx; py = ty; peek.classList.add('is-on'); }
+  if (!peekRaf) peekRaf = requestAnimationFrame(drawPeek);
+});
+works.addEventListener('mouseleave', hidePeek);
+
+/* 데일리 와이어 */
+const CATS = ['ALL', 'COMPETITION', 'MATERIAL', 'TIDE', 'ESSAY'];
+const rowsEl = $('rows');
+let cat = 'ALL', shown = WIRE.map((_, i) => i);
+$('filters').innerHTML = CATS.map(c => `<button type="button" class="mono" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
+rowsEl.innerHTML = WIRE.map((n, i) => `
+<li class="row" data-rv><div class="hr"></div><button type="button" data-n="${i}" aria-haspopup="dialog">
+  <span class="mono d">${n.d}</span><span class="mono c">${n.c}</span><span class="t">${esc(n.t)}</span><span class="mono s">${esc(n.s)}</span><span class="a" aria-hidden="true">↗</span>
+</button></li>`).join('');
+const rowEls = [...rowsEl.children];
+const hay = WIRE.map(n => [n.t, n.x, n.s].join(' ').toLowerCase());
+function applyWire() {
+  const q = $('q').value.trim().toLowerCase();
+  shown = WIRE.map((_, i) => i).filter(i => (cat === 'ALL' || WIRE[i].c === cat) && hay[i].includes(q));
+  rowEls.forEach((el, i) => { el.hidden = !shown.includes(i); });
+  rowsEl.hidden = !shown.length;
+  $('none').hidden = !!shown.length;
+  $('count').textContent = `SHOWING ${pad(shown.length)} / 24 SLOTS · SAMPLE`;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  cat = b.dataset.c;
+  for (const x of $('filters').children) x.setAttribute('aria-pressed', x === b);
+  applyWire();
+});
+$('q').addEventListener('input', applyWire);
+applyWire();
+
+/* 리더 패널 */
+const panel = $('panel'), behind = [$('top'), $('main'), $('colophon'), $('totop')];
+let cur = -1, opener = null;
+function fill(i) {
+  const n = WIRE[i], at = shown.indexOf(i);
+  cur = i;
+  $('p-pos').textContent = `${pad(at + 1)} / ${pad(shown.length)}`;
+  $('p-meta').textContent = `${n.c} · ${n.d} · ${n.s}`;
+  $('p-title').textContent = n.t;
+  $('p-ex').textContent = n.x;
+  $('p-text').replaceChildren(...n.b.map(s => Object.assign(document.createElement('p'), { textContent: s })));
+  $('p-src').textContent = `원문 매체 — ${n.s}`;
+  $('p-prev').disabled = at <= 0;
+  $('p-next').disabled = at >= shown.length - 1;
+  $('p-body').scrollTop = 0;
+}
+function openPanel(i, from) {
+  opener = from;
+  fill(i);
+  const bar = innerWidth - root.clientWidth;
+  root.classList.add('reading');
+  if (bar) document.body.style.paddingRight = $('top').style.right = bar + 'px';
+  document.body.style.overflow = 'hidden';
+  panel.inert = false;
+  panel.setAttribute('aria-hidden', 'false');
+  behind.forEach(el => { el.inert = true; });
+  $('p-close').focus({ preventScroll: true });
+}
+function closePanel() {
+  if (cur < 0) return;
+  behind.forEach(el => { el.inert = false; });
+  root.classList.remove('reading');
+  document.body.style.paddingRight = $('top').style.right = document.body.style.overflow = '';
+  if (opener) opener.focus({ preventScroll: true });
+  panel.setAttribute('aria-hidden', 'true');
+  panel.inert = true;
+  cur = -1;
+}
+function step(d) {
+  const i = shown[shown.indexOf(cur) + d];
+  if (i === undefined) return;
+  fill(i);
+  opener = rowEls[i].querySelector('button');
+  $('p-body').focus({ preventScroll: true });
+}
+rowsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openPanel(+b.dataset.n, b); });
+$('p-close').addEventListener('click', closePanel);
+$('scrim').addEventListener('click', closePanel);
+$('p-prev').addEventListener('click', () => step(-1));
+$('p-next').addEventListener('click', () => step(1));
+addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+/* 스크롤 상태 */
+const top_ = $('top'), darks = [...document.querySelectorAll('.dark')];
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = scrollY, max = root.scrollHeight - innerHeight;
+  $('progress').style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  top_.classList.toggle('is-small', y > 120);
+  top_.classList.toggle('is-dark', darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= 30 && r.bottom > top_.offsetHeight + 4; }));
+  if (y >= max - 4) reveal(document.querySelector('.word'));
+  $('totop').classList.toggle('is-on', y > 600);
+}
+const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+addEventListener('scroll', queue, { passive: true });
+addEventListener('resize', queue);
+$('totop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }));
+
+onScroll();
+requestAnimationFrame(() => document.querySelectorAll('[data-rv]').forEach(el => io.observe(el)));
+}
+</script>
+</body>
+</html>
