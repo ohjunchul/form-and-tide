@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T23:55:30.344Z",
+  "generatedAt": "2026-12-25T23:42:46.266Z",
   "notice": "제목·발행일·매체명·짧은 발췌·원문 링크만 공개 피드에서 수집합니다. 기사 전문은 저장하거나 복제하지 않습니다.",
   "sources": [
     {
@@ -40,6 +40,126 @@
   ],
   "items": [
     {
+      "id": "designboom-3d88a1248f2c",
+      "title": "TOP 10 chairs of 2026",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/top-10-chairs-2026/",
+      "publishedAt": "2026-12-25T21:35:12.000Z",
+      "date": "2026.12.26",
+      "category": "MATERIAL",
+      "excerpt": "from a mycelium chair grown underground to retired road-bike frames rebuilt as seating, we look back at the ten chair projects that we couldn’t stop thinking about in 2026.",
+      "tags": []
+    },
+    {
+      "id": "archdaily-384e33aa4d05",
+      "title": "Tupin House / BLOCO Arquitetos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1068530/tupin-house-bloco-arquitetos",
+      "publishedAt": "2026-12-25T17:00:00.000Z",
+      "date": "2026.12.26",
+      "category": "ESSAY",
+      "excerpt": "Tupin House is located in a gated community in the Park Way Mansions Sector, about 20 km from downtown Brasília. Situated on a 2,100-square-meter lot, the residence was designed…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-1d48f46e2a9e",
+      "title": "129ELL Row House Renovation in Sabadell / Vallribera Noray Arquitectes",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1190884/129ell-row-house-renovation-in-sabadell-vallribera-noray-arquitectes",
+      "publishedAt": "2026-12-25T15:00:00.000Z",
+      "date": "2026.12.26",
+      "category": "ESSAY",
+      "excerpt": "When this family commissioned us to renovate their home, they spoke to us about how they live rather than how many rooms they need. They told us how they coexist with their…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-5557fda4f6e5",
+      "title": "House in Galamares / atelier RUA",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1037610/house-in-galamares-atelier-rua",
+      "publishedAt": "2026-12-25T13:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "ESSAY",
+      "excerpt": "About 30 minutes from Lisbon, with a privileged view of the Serra de Sintra, a project for a single-family dwelling of 420 m² is being developed, distributed across two floors…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-7b6743e50188",
+      "title": "Forest Edge House / Marc Thorpe Design",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1036677/forest-edge-house-mtd",
+      "publishedAt": "2026-12-25T12:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "COMPETITION",
+      "excerpt": "The Forest Edge house is the fifth solar-powered house built by Edifice Upstate in the West Catskills of New York State. The house is designed by award-winning architect and…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-b1637ddf3d19",
+      "title": "Farmhouse Transformation / Wenink Holtkamp Architecten",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/997831/farmhouse-transformation-wenink-holtkamp-architecten",
+      "publishedAt": "2026-12-25T10:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "ESSAY",
+      "excerpt": "This typical dutch long-gabled farmhouse is located in a protected village and has cultural and historical value. For the renovation, we designed the farmhouse in such a way that…",
+      "tags": []
+    },
+    {
+      "id": "designboom-4749db5267e6",
+      "title": "inside a french chapel, wooden automata set silk in motion to reveal the invisible language of air",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/french-chapel-wooden-automata-silk-motion-invisible-language-air-les3cha-pinaffo-pluvinage/",
+      "publishedAt": "2026-12-25T09:07:34.000Z",
+      "date": "2026.12.25",
+      "category": "MATERIAL",
+      "excerpt": "seven wooden machines set silk flags in motion inside a chapel in france, turning air currents into a six-and-a-half-minute choreography of ripples, rotations, and falls.",
+      "tags": []
+    },
+    {
+      "id": "designboom-ddf1fed52aaf",
+      "title": "ulf mejergren architects stacks wrapped christmas presents into tapering winter shelter",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/ulf-mejergren-architects-uma-wrapped-christmas-presents-tapering-winter-shelter/",
+      "publishedAt": "2026-12-25T07:25:40.000Z",
+      "date": "2026.12.25",
+      "category": "MATERIAL",
+      "excerpt": "using cardboard boxes, wrapping paper, and ribbons as uniform building units, UMA applies principles of material accumulation to carve a small interior space inside a pile of…",
+      "tags": []
+    },
+    {
+      "id": "designboom-c7a418ec8352",
+      "title": "200 illuminated bubbles form inflatable canopy suspended above eindhoven square",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/200-illuminated-bubbles-inflatable-canopy-suspended-eindhoven-square-bubbelbath/",
+      "publishedAt": "2026-12-25T07:05:31.000Z",
+      "date": "2026.12.25",
+      "category": "ESSAY",
+      "excerpt": "playing with surreal shifts in scale, the light installation places visitors beneath a giant, glowing bubble bath overhead.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-61c8e5ccbf61",
+      "title": "Merry Christmas from Dezeen!",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/25/merry-christmas-dezeen-2026/",
+      "publishedAt": "2026-12-25T06:00:00.000Z",
+      "date": "2026.12.25",
+      "category": "ESSAY",
+      "excerpt": "Merry Christmas! Dezeen will be back tomorrow with our usual coverage tomorrow – in the meantime, read our Review of 2026.",
+      "tags": []
+    },
+    {
       "id": "designboom-6cda6180be9f",
       "title": "TOP 10 public spaces of 2026",
       "source": "designboom",
@@ -64,42 +184,6 @@
       "tags": []
     },
     {
-      "id": "archdaily-66dacfe10bf4",
-      "title": "IBSP II House / Ignacio Rojas Hirigoyen Arquitectos + Leonardo Guzmán Valencia",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190869/ibsp-ii-house-ignacio-rojas-hirigoyen-arquitectos-plus-leonardo-guzman-valencia",
-      "publishedAt": "2026-12-24T15:00:00.000Z",
-      "date": "2026.12.25",
-      "category": "TIDE",
-      "excerpt": "IBSP II is a residence built in Matanzas, facing the Pacific Ocean, on a slope of nearly 45° exposed to coastal wind, salinity, and solar radiation. Its form responds precisely to…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-9419b0fd2f84",
-      "title": "Earth House / Gávea Arquitetos",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190330/earth-house-gavea-arquitetos",
-      "publishedAt": "2026-12-24T13:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "MATERIAL",
-      "excerpt": "The project arises from the need to rebuild from the ashes of a house destroyed by fire. In reclaiming this memory, the new proposal carries a poetic yet technical dimension: an…",
-      "tags": []
-    },
-    {
-      "id": "designboom-4d3c23316acf",
-      "title": "lee jimin stitches memories of food, family and hospitality into delicate sculptures",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/art/lee-jimin-memories-food-family-hospitality-delicate-sculptures/",
-      "publishedAt": "2026-12-24T11:35:50.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "the seoul-based artist recreates the familiar forms of bread, fruit and other foods in delicate textile compositions, examining how everyday acts of nourishment become carriers of…",
-      "tags": []
-    },
-    {
       "id": "dezeen-2f065feb93e5",
       "title": "MVRDV \"pushes the boundaries of what we see as normal\" with photovoltaic-covered building in Taiwan",
       "source": "Dezeen",
@@ -109,18 +193,6 @@
       "date": "2026.12.24",
       "category": "MATERIAL",
       "excerpt": "More than 2,000 solar panels are layered across the exterior of Sun Rock, a self-sustaining office and maintenance building that Dutch studio MVRDV has completed in Taichung…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-16476eefcfcd",
-      "title": "King’s Gate Caernarfon Castle / Buttress",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1005214/kings-gate-caernarfon-castle-buttress",
-      "publishedAt": "2026-12-24T10:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "Buttress has completed work on the three-year-long program of conservation and enhancement works at Caernarfon Castle for Cadw. The principal gatehouse, King's Gate, will now…",
       "tags": []
     },
     {
@@ -136,42 +208,6 @@
       "tags": []
     },
     {
-      "id": "archdaily-6b43ff5031c6",
-      "title": "Why Architects Keep Returning to Lime",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime",
-      "publishedAt": "2026-12-24T07:30:00.000Z",
-      "date": "2026.12.24",
-      "category": "MATERIAL",
-      "excerpt": "The history of the use of lime in the construction industry dates back thousands of years, spanning cultures and communities worldwide. In fact, around 4000 B.C., the ancient…",
-      "tags": []
-    },
-    {
-      "id": "designboom-89047d0f7ec0",
-      "title": "cyril lancelin reimagines christmas tree as immersive inflatable hexflake in perth",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/art/cyril-lancelin-christmas-tree-immersive-inflatable-hexflake-perth/",
-      "publishedAt": "2026-12-24T07:15:07.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "hexflake stacks inflated hexagonal modules into an eight-meter pyramidal tree lined with layered graphics, walkable passages, and programmed lighting.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-5f8e5832a06d",
-      "title": "Alaverdi Resort / Surgula Studio",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190395/alaverdi-resort-surgula-studio",
-      "publishedAt": "2026-12-24T07:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "Beside the historic Alaverdi Monastery in eastern Georgia, a 38-key independent resort translates the country's ecclesiastical and rock-cut heritage into a contemporary place of…",
-      "tags": []
-    },
-    {
       "id": "dezeen-26661170f4cc",
       "title": "NoMad Singapore targets lifestyle travellers with art-filled interiors",
       "source": "Dezeen",
@@ -181,42 +217,6 @@
       "date": "2026.12.24",
       "category": "ESSAY",
       "excerpt": "The NoMad hotel chain has opened its first property in Singapore, featuring architecture by WOHA and interiors by Kevin Klein Design.",
-      "tags": []
-    },
-    {
-      "id": "designboom-9d9d1e7c7cf0",
-      "title": "TOP 10 personal gadgets of 2026: from retro tech to playful inventions",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/technology/top-10-personal-gadgets-of-2026/",
-      "publishedAt": "2026-12-24T00:34:29.000Z",
-      "date": "2026.12.24",
-      "category": "ESSAY",
-      "excerpt": "from apple’s first foldable iphone to wearable tamagotchis and compostable cameras, these ten devices rethink how we interact with everyday technology.",
-      "tags": []
-    },
-    {
-      "id": "dezeen-c339cfad65ef",
-      "title": "\"Exceptionally crafted\" rammed-earth house wins RIBA House of the Year 2026",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/23/riba-house-year-2026-rammed-earth/",
-      "publishedAt": "2026-12-23T21:00:00.000Z",
-      "date": "2026.12.24",
-      "category": "MATERIAL",
-      "excerpt": "A rural British residence designed by London practice Tuckey Design Studio and built from earth dug from its site has been named House of the Year by the Royal Institute of…",
-      "tags": []
-    },
-    {
-      "id": "designboom-a5b3fa3bf549",
-      "title": "designboom listens: the festive soundtrack from our favorite holiday films",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/design/designboom-listens-festive-soundtrack-favorite-holiday-films/",
-      "publishedAt": "2026-12-23T11:22:45.000Z",
-      "date": "2026.12.23",
-      "category": "ESSAY",
-      "excerpt": "the designboom team shares the christmas songs and movie soundtracks that bring back memories, inspire traditions, and make the festive season feel special.",
       "tags": []
     },
     {
