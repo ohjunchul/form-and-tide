@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:46:28.174Z",
+  "generatedAt": "2026-12-30T01:12:55.445Z",
   "notice": "제목·발행일·매체명·짧은 발췌·원문 링크만 공개 피드에서 수집합니다. 기사 전문은 저장하거나 복제하지 않습니다.",
   "sources": [
     {
@@ -40,6 +40,150 @@
   ],
   "items": [
     {
+      "id": "archdaily-6cbecc248be4",
+      "title": "Teodoro García I / Estudio PB.",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1191087/teodoro-garcia-i-estudio-pb",
+      "publishedAt": "2026-12-29T19:00:00.000Z",
+      "date": "2026.12.30",
+      "category": "ESSAY",
+      "excerpt": "Chacarita is a neighborhood located in the center of Buenos Aires that, due to its position within the urban grid, is characterized by a mixture and overlapping of uses. Factories…",
+      "tags": []
+    },
+    {
+      "id": "dezeen-b3712428d3c0",
+      "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine/",
+      "publishedAt": "2026-12-29T18:00:00.000Z",
+      "date": "2026.12.30",
+      "category": "ESSAY",
+      "excerpt": "Green roofs and large skylights are featured at the net-zero campus for the Ellis-Beauregard Foundation, which US studio Baird Architects designed to generate more energy than it…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-603983880fd2",
+      "title": "RR House / Fernandes Atem Arquitetos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1191021/rr-house-fernandes-atem-arquitetos",
+      "publishedAt": "2026-12-29T17:00:00.000Z",
+      "date": "2026.12.30",
+      "category": "ESSAY",
+      "excerpt": "The shape of the site and its topography were decisive in determining the design concept for the RR House. Through an incisive cut at one-third of its depth, we created a plateau…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-22484c8aa11b",
+      "title": "Intervention in the Palace of the Dukes of San Carlos / Bulnes + Elliott Arquitectos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1191081/intervention-in-the-palace-of-the-dukes-of-san-carlos-bulnes-plus-elliott-arquitectos",
+      "publishedAt": "2026-12-29T15:00:00.000Z",
+      "date": "2026.12.30",
+      "category": "ESSAY",
+      "excerpt": "The Palace of the Dukes of San Carlos is located in the historic center of the municipality of Trujillo (Cáceres). As is common in other palaces in Trujillo, it is organized…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-2111c3c78196",
+      "title": "Hotel Palácio da Anunciada / Fragmentos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1191035/hotel-palacio-da-anunciada-fragmentos",
+      "publishedAt": "2026-12-29T13:00:00.000Z",
+      "date": "2026.12.29",
+      "category": "ESSAY",
+      "excerpt": "On Rua das Portas de Santo Antão in central Lisbon, an eighteenth-century palace and its nineteenth-century Pombaline neighbor, the Prédio Nobre, have been joined and converted…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-0f0347a94fa3",
+      "title": "La Memoire Residence / Studio PHH Architects",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1036507/la-memoire-residence-studio-phh-architects",
+      "publishedAt": "2026-12-29T12:00:00.000Z",
+      "date": "2026.12.29",
+      "category": "ESSAY",
+      "excerpt": "Loaded with history and on a fragile but dramatic site, the owner's dream of being stewards of the property while extending and renovating the home quickly became challenging…",
+      "tags": []
+    },
+    {
+      "id": "designboom-167eb9e75ae4",
+      "title": "mikko rikala layers global news headlines with images of nature to explore time",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/mikko-rikala-global-news-headlines-images-nature-time/",
+      "publishedAt": "2026-12-29T11:05:42.000Z",
+      "date": "2026.12.29",
+      "category": "ESSAY",
+      "excerpt": "the finnish artist combines delayed newspapers with photographs of natural phenomena to reconsider how we perceive the passing of time.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-2a11109e44b5",
+      "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes/",
+      "publishedAt": "2026-12-29T11:00:00.000Z",
+      "date": "2026.12.29",
+      "category": "MATERIAL",
+      "excerpt": "French studio Dusapin & Associés Architectes has inserted an oak volume between two perpendicular farmhouse buildings to form this home in the countryside south of Paris…",
+      "tags": []
+    },
+    {
+      "id": "designboom-e28458ed6f60",
+      "title": "zeo zhang’s fugue turns visitors’ typed feelings into falling, crystallizing light",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/readers/zeo-zhang-fugue-on-the-weight-of-words-art-installation/",
+      "publishedAt": "2026-12-29T08:57:35.000Z",
+      "date": "2026.12.29",
+      "category": "ESSAY",
+      "excerpt": "in los angeles, zeo zhang uses projection mapping and LED strands to give human language physical weight, gravity, and decay.",
+      "tags": []
+    },
+    {
+      "id": "designboom-326cf22845f9",
+      "title": "WITHIN gives centuries-old indian craft new life through sculptural collectible furniture",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/within-gives-centuries-old-indian-craft-new-life-through-sculptural-collectible-furniture/",
+      "publishedAt": "2026-12-29T08:07:21.000Z",
+      "date": "2026.12.29",
+      "category": "MATERIAL",
+      "excerpt": "working closely with master artisans, indian design studio WITHIN turns traditional materials and techniques into tactile furniture, lighting, sculpture, and custom woodwork made…",
+      "tags": []
+    },
+    {
+      "id": "designboom-7504e26b0db1",
+      "title": "david del valle reinterprets canoe as sculptural stainless steel flower vessel at art basel paris",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/david-del-valle-canoe-sculptural-stainless-steel-flower-vessel-holder-art-basel-paris/",
+      "publishedAt": "2026-12-29T07:15:13.000Z",
+      "date": "2026.12.29",
+      "category": "MATERIAL",
+      "excerpt": "canoe reinterprets the elemental archetype of the traditional riverboat through the semi-industrial stainless steel landscape of medellín.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-cc04c2b69a56",
+      "title": "Biodesign meets collectible objects in the insect resin lights of Ori Orisun Merhav",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2026/12/29/made-by-insects-ori-orisun-merhav/",
+      "publishedAt": "2026-12-29T06:00:00.000Z",
+      "date": "2026.12.29",
+      "category": "MATERIAL",
+      "excerpt": "Insect-made lac polymer is blown, shaped and 3D-printed into intricate layers by designer Ori Orisun Merhav, whose work occupies a rare space between biomaterial experimentation…",
+      "tags": []
+    },
+    {
       "id": "designboom-34ea83c3160d",
       "title": "TOP 10 chapter stories of 2026",
       "source": "designboom",
@@ -49,18 +193,6 @@
       "date": "2026.12.29",
       "category": "MATERIAL",
       "excerpt": "explore 10 designboom stories from 2026, covering architecture, craft, experimental homes, material innovation, and new ways of living.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-c21d957341de",
-      "title": "Rodes Urban Technological Park / Ramón Esteve Estudio",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1191043/rodes-urban-technological-park-ramon-esteve-estudio",
-      "publishedAt": "2026-12-28T19:00:00.000Z",
-      "date": "2026.12.29",
-      "category": "ESSAY",
-      "excerpt": "A century of industrial history - In the heart of Alcoy, a city whose identity has been forged through centuries of industrial activity, the former Rodes foundry remains a…",
       "tags": []
     },
     {
@@ -76,66 +208,6 @@
       "tags": []
     },
     {
-      "id": "archdaily-fbf471bf931a",
-      "title": "Block House / mf+arquitetos",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190860/block-house-mf-plus-arquitetos",
-      "publishedAt": "2026-12-28T17:00:00.000Z",
-      "date": "2026.12.29",
-      "category": "MATERIAL",
-      "excerpt": "The Block House is conceived as a composition of three clearly defined volumes, each distinguished by both its materiality and the functions it accommodates. Concrete, stone, and…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-a03137c02bfb",
-      "title": "Colibrí Naturalistic Garden / Gladiola Estudio de Paisaje",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1191015/colibri-naturalistic-garden-gladiola-estudio-de-paisaje",
-      "publishedAt": "2026-12-28T15:00:00.000Z",
-      "date": "2026.12.29",
-      "category": "ESSAY",
-      "excerpt": "Nature can thrive in the most unexpected places. In Santa Catarina, Nuevo León, Mexico, a median strip containing a storm water channel was transformed into an urban ecosystem…",
-      "tags": []
-    },
-    {
-      "id": "designboom-b846a12c0215",
-      "title": "oval skylight lets lush japanese garden spill into yamazaki kentaro’s concrete chapel in tokyo",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/architecture/oval-skylight-lush-japanese-garden-yamazaki-kentaro-ykdw-concrete-chapel-tokyo/",
-      "publishedAt": "2026-12-28T14:16:13.000Z",
-      "date": "2026.12.28",
-      "category": "MATERIAL",
-      "excerpt": "set within a japanese garden in tokyo, the chapel features an oval skylight that draws the surrounding treetops, natural light, and shifting shadows into its serene interior.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-a44cd9dd85d4",
-      "title": "Coleja House / António Cruz Lopes",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190734/coleja-house-antonio-cruz-lopes",
-      "publishedAt": "2026-12-28T13:00:00.000Z",
-      "date": "2026.12.28",
-      "category": "ESSAY",
-      "excerpt": "We embarked on a rehabilitation project in the remote village of Coleja, nestled in the heart of the Douro Wine Region. Thisunique place, accessible only by a winding road that…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-84200ffc5d5d",
-      "title": "Highbank Residence / Bohlin Cywinski Jackson",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190981/highbank-residence-bohlin-cywinski-jackson",
-      "publishedAt": "2026-12-28T12:00:00.000Z",
-      "date": "2026.12.28",
-      "category": "TIDE",
-      "excerpt": "The site for this project is on a bluff above a large, clear lake in northern Iowa, a place that has special significance for our clients and their family. Childhood memories of…",
-      "tags": []
-    },
-    {
       "id": "dezeen-a32bbd3728fc",
       "title": "Folding timber shutters front Cotswolds coach house revamped by Stamp",
       "source": "Dezeen",
@@ -145,78 +217,6 @@
       "date": "2026.12.28",
       "category": "MATERIAL",
       "excerpt": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its…",
-      "tags": []
-    },
-    {
-      "id": "designboom-629b1f01fc5c",
-      "title": "matt proctor builds electric guitars that look like they grew out of wood",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/design/matt-proctor-electric-guitars-wood-sculptural-interview/",
-      "publishedAt": "2026-12-28T10:15:59.000Z",
-      "date": "2026.12.28",
-      "category": "MATERIAL",
-      "excerpt": "drawing on a background in metal sculpture, the portland-based maker approaches instrument-making as an open-ended creative process.",
-      "tags": []
-    },
-    {
-      "id": "dezeen-ea19452d12e5",
-      "title": "The top 10 UK architecture projects of 2026",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/28/top-uk-architecture-projects-2026-review/",
-      "publishedAt": "2026-12-28T10:00:00.000Z",
-      "date": "2026.12.28",
-      "category": "COMPETITION",
-      "excerpt": "We round up the best buildings completed in the UK in 2026, from a pyramidal boathouse in Scotland to a brick pavilion containing public toilets in London.",
-      "tags": []
-    },
-    {
-      "id": "designboom-4f1571f9a8be",
-      "title": "rotated terracotta bricks weave former factory into chengdu museum by ARCHSTUDIO",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/architecture/rotated-terracotta-bricks-former-factory-chengdu-museum-archstudio/",
-      "publishedAt": "2026-12-28T07:05:25.000Z",
-      "date": "2026.12.28",
-      "category": "MATERIAL",
-      "excerpt": "ARCHSTUDIO adapts a disused red-brick agricultural machinery factory in chengdu into the shu brocade culture museum, using a lifted brick gable facade, perforated terracotta…",
-      "tags": []
-    },
-    {
-      "id": "dezeen-4c110acfc1b6",
-      "title": "Heirloom designs Ardan as a workplace robot \"you’ll want to hug\"",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/28/heirloom-ardan-workplace-robot/",
-      "publishedAt": "2026-12-28T06:00:00.000Z",
-      "date": "2026.12.28",
-      "category": "ESSAY",
-      "excerpt": "London design studio Heirloom and Silicon Valley start-up Verne Robotics have developed a playful AI-powered robot that aims to offer a less creepy alternative to humanoid…",
-      "tags": []
-    },
-    {
-      "id": "designboom-399bf0738b19",
-      "title": "architecture that asks us to bow: designing for ritual and restraint",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/architecture/bow-ritual-restraint-japanese-teahouses-mosques-altars-appetites/",
-      "publishedAt": "2026-12-27T21:35:53.000Z",
-      "date": "2026.12.28",
-      "category": "ESSAY",
-      "excerpt": "through acts of bowing and kneeling, architects invite us to experience space with a heightened sense of reverence.",
-      "tags": []
-    },
-    {
-      "id": "dezeen-626654abd754",
-      "title": "Glass bricks filter daylight into London house extension by THISS Studio",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/27/crooks-kitchen-thiss-studio/",
-      "publishedAt": "2026-12-27T11:00:00.000Z",
-      "date": "2026.12.27",
-      "category": "MATERIAL",
-      "excerpt": "London firm THISS Studio has extended a Victorian terrace house in east London, creating a playful kitchen and dining space with a glass-brick facade for a professional chef and…",
       "tags": []
     },
     {
