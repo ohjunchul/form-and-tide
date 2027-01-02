@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:13:09.952Z",
+  "generatedAt": "2027-01-02T01:05:11.212Z",
   "notice": "제목·발행일·매체명·짧은 발췌·원문 링크만 공개 피드에서 수집합니다. 기사 전문은 저장하거나 복제하지 않습니다.",
   "sources": [
     {
@@ -40,51 +40,123 @@
   ],
   "items": [
     {
-      "id": "archdaily-cd97446964e5",
-      "title": "Canoa House / João Gabriel Rosa + Marinna Alves de Paula",
+      "id": "designboom-2917082ceb3c",
+      "title": "yilin wu catches passing clouds and gives them shape to stay",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/yilin-wu-passing-clouds-shape-ceramics-clay-interview/",
+      "publishedAt": "2027-01-01T21:35:40.000Z",
+      "date": "2027.01.02",
+      "category": "ESSAY",
+      "excerpt": "inspired by everyday encounters with the sky, the artist translates fleeting cloud formations into ceramic sculptures and unconventional plant vessels, giving physical form to…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-28e5d6481e48",
+      "title": "Planalto House / Grupo CRBN",
       "source": "ArchDaily",
       "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1191030/canoa-house-joao-gabriel-rosa-plus-marinna-alves-de-paula",
-      "publishedAt": "2026-12-31T17:00:00.000Z",
+      "url": "https://www.archdaily.com/1191146/planalto-house-grupo-crbn",
+      "publishedAt": "2027-01-01T19:00:00.000Z",
+      "date": "2027.01.02",
+      "category": "ESSAY",
+      "excerpt": "Casa Planalto was born from a contradiction: a lot whose front faces south, but whose best light, views, and privacy lie toward the back. The project is built around this initial…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-4c6f786bff6b",
+      "title": "Sōko Restaurant / CAAM Arquitectos",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1028934/soko-restaurant-caam-arquitectos",
+      "publishedAt": "2027-01-01T15:00:00.000Z",
+      "date": "2027.01.02",
+      "category": "ESSAY",
+      "excerpt": "Located in Quer&eacute;taro, Sōko is a Japanese-teppanyaki restaurant that blends traditional Eastern cuisine with contemporary design. The architectural project seamlessly adapts…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-bc4e745d827e",
+      "title": "House of Verdizela / Estúdio AMATAM",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/1035903/house-of-verdizela-estudio-amatam",
+      "publishedAt": "2027-01-01T13:00:00.000Z",
+      "date": "2027.01.01",
+      "category": "ESSAY",
+      "excerpt": "Near Aroeira, where the Atlantic breeze tempers the pine forest and low density preserves quietness, this dwelling arises from the clients&rsquo; desire for a private, simple, and…",
+      "tags": []
+    },
+    {
+      "id": "archdaily-f9a89c4146dd",
+      "title": "NAU House / MUKA Arquitectura",
+      "source": "ArchDaily",
+      "sourceUrl": "https://www.archdaily.com/rss",
+      "url": "https://www.archdaily.com/996175/nau-house-muka-arquitectura",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027.01.01",
+      "category": "MATERIAL",
+      "excerpt": "In an urban context where adjoining houses are necessarily attached to each other at the side walls to form a linear succession of juxtaposed volumes, materials, and heights, this…",
+      "tags": []
+    },
+    {
+      "id": "designboom-c61d774d93e5",
+      "title": "self-locking oyster-shell bioconcrete modules form artificial coral reef system in china’s waters",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/self-locking-oyster-shell-bioconcrete-modules-artificial-coral-reef-system-china-waters-chengjun-li/",
+      "publishedAt": "2027-01-01T10:35:57.000Z",
       "date": "2027.01.01",
       "category": "TIDE",
-      "excerpt": "Located on Algodões Beach, on the Maraú Peninsula, on Bahia's Dendê Coast, Casa Canoa is a 240 m² multifunctional home designed by architects João Gabriel Rosa and Marinna Alves…",
+      "excerpt": "co-designed with local divers, fishers, and marine biologists, chengjun li’s xreef restores degraded coral reefs off china’s weizhou island.",
       "tags": []
     },
     {
-      "id": "archdaily-91ecd9eae6cb",
-      "title": "Cardenal Building / Sol Galliano",
+      "id": "archdaily-f61b3a45c515",
+      "title": "Lakeside Gallery Residence / Atelier Échelle",
       "source": "ArchDaily",
       "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1191129/cardenal-building-sol-galliano",
-      "publishedAt": "2026-12-31T15:00:00.000Z",
+      "url": "https://www.archdaily.com/1027961/lakeside-gallery-residence-atelier-echelle",
+      "publishedAt": "2027-01-01T10:00:00.000Z",
+      "date": "2027.01.01",
+      "category": "TIDE",
+      "excerpt": "Atelier Échelle reinterprets the vernacular barn architecture of rural Québec for contemporary art collectors' residence. Sitting on the west banks of Lake Memphremagog, the…",
+      "tags": []
+    },
+    {
+      "id": "designboom-ddc9308e45eb",
+      "title": "a trace of dinner transforms bones, shells, and glass bottles into ceramic glazes",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/design/a-trace-of-dinner-transforms-bones-shells-and-glass-bottles-into-glazes-into-ceramic-glazes/",
+      "publishedAt": "2027-01-01T07:25:06.000Z",
+      "date": "2027.01.01",
+      "category": "MATERIAL",
+      "excerpt": "working with local restaurants, this KABK graduate develops ceramic glazes from food scraps and considers the environmental cost of materials.",
+      "tags": []
+    },
+    {
+      "id": "designboom-c71e716209a1",
+      "title": "designboom radar: exhibitions to see around the world this january",
+      "source": "designboom",
+      "sourceUrl": "https://www.designboom.com/feed/",
+      "url": "https://www.designboom.com/art/january-2026-exhibition-radar/",
+      "publishedAt": "2027-01-01T07:15:28.000Z",
+      "date": "2027.01.01",
+      "category": "COMPETITION",
+      "excerpt": "explore our monthly round up of must-see art, design, and architecture exhibitions to check out around the world.",
+      "tags": []
+    },
+    {
+      "id": "dezeen-9d61205de134",
+      "title": "Happy new year from Dezeen!",
+      "source": "Dezeen",
+      "sourceUrl": "https://www.dezeen.com/feed/",
+      "url": "https://www.dezeen.com/2027/01/01/happy-new-year-2027/",
+      "publishedAt": "2027-01-01T06:00:00.000Z",
       "date": "2027.01.01",
       "category": "ESSAY",
-      "excerpt": "Cardenal is a commercial office building located in a rapidly growing demographic area in Parque Leloir.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-57256e57a5ce",
-      "title": "House Eira do Cruzeiro / NOVA",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1036803/eira-do-cruzeiro-nova",
-      "publishedAt": "2026-12-31T13:00:00.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "Located in the agricultural setting of Burgães, the former Eira da Quinta do Cruzeiro is converted into a house through an intervention that preserves its rural character and…",
-      "tags": []
-    },
-    {
-      "id": "archdaily-36391ebaf91e",
-      "title": "Falcon Ledge Residence / Alterstudio Architecture",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1036575/falcon-ledge-residence-alterstudio-architecture",
-      "publishedAt": "2026-12-31T12:00:00.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "The Falcon Ledge Residence reflects the character and aspirations of its occupants. The house presents an opportunity to live in an unusual circumstance, connected to the…",
+      "excerpt": "Happy new year from Dezeen! We'll be back tomorrow, but in the meantime, you can dig into our review of the best architecture, design and interiors of 2026.",
       "tags": []
     },
     {
@@ -112,18 +184,6 @@
       "tags": []
     },
     {
-      "id": "designboom-538796962f7a",
-      "title": "a kitchen doubles as a library in this playful renovation of a 1950s apartment",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/architecture/double-sided-kitchen-doubles-library-renovation-house-apartment-guillermo-trapiello/",
-      "publishedAt": "2026-12-31T10:23:22.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "designer guillermo trapiello turns an old apartment into a testing ground for furniture prototypes, domestic experiments and an ever-changing collection of objects.",
-      "tags": []
-    },
-    {
       "id": "dezeen-2a0aa6dd6d81",
       "title": "Dezeen's top 10 architecture and design videos of 2026",
       "source": "Dezeen",
@@ -133,30 +193,6 @@
       "date": "2026.12.31",
       "category": "ESSAY",
       "excerpt": "We round up 10 of the best architecture and design videos produced by Dezeen in 2026, featuring Es Devlin, Lanza Atelier and Tola Ojuolape among others.",
-      "tags": []
-    },
-    {
-      "id": "archdaily-7e5b2a85a3a5",
-      "title": "The Reinvention of the DRIEAT Headquarters in Paris / AIA Life Designers + Atelier Phileas",
-      "source": "ArchDaily",
-      "sourceUrl": "https://www.archdaily.com/rss",
-      "url": "https://www.archdaily.com/1190773/the-reinvention-of-the-drieat-headquarters-in-paris-aia-life-designers-plus-atelier-phileas",
-      "publishedAt": "2026-12-31T10:00:00.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "As a flagship project of the France Relance plan falling under the tertiary decree, the Miollis project rethinks the renovation of a government office complex. It embodies the…",
-      "tags": []
-    },
-    {
-      "id": "designboom-0728cd537ddb",
-      "title": "yuji okitsu translates bao bao issey miyake’s geometric bags into optical lens installation in hong kong",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/design/yuji-okitsu-bao-bao-issey-miyake-geometric-bags-optical-lens-installation-hong-kong/",
-      "publishedAt": "2026-12-31T07:45:07.000Z",
-      "date": "2026.12.31",
-      "category": "TIDE",
-      "excerpt": "drawing on the geometric transformation of bao bao issey miyake’s bags, yuji okitsu constructs faceted lens screens that reflect ambient light, mall scenery, and harbor views.",
       "tags": []
     },
     {
@@ -172,30 +208,6 @@
       "tags": []
     },
     {
-      "id": "designboom-98df667cfb64",
-      "title": "TOP 10: 2026’s most innovative homes under 65 sqm",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/architecture/top-10-homes-under-65-sqm-of-2026/",
-      "publishedAt": "2026-12-30T21:25:20.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "from compact urban apartments to secluded cabins, we revisit ten small homes that make every square meter count.",
-      "tags": []
-    },
-    {
-      "id": "designboom-ed9dec0346a1",
-      "title": "tomas schats comments through poetic humor and sculptural in a play on reality",
-      "source": "designboom",
-      "sourceUrl": "https://www.designboom.com/feed/",
-      "url": "https://www.designboom.com/readers/tomas-schats-comments-through-poetic-humor-and-sculptural-in-a-play-on-reality/",
-      "publishedAt": "2026-12-30T15:01:23.000Z",
-      "date": "2026.12.31",
-      "category": "ESSAY",
-      "excerpt": "schats' sculptures play with reality by balancing poetry, humor and subtle critique.",
-      "tags": []
-    },
-    {
       "id": "dezeen-2d1243b9f962",
       "title": "Wadhal and Max Radford revamp London home with recurring steel-mesh details",
       "source": "Dezeen",
@@ -205,18 +217,6 @@
       "date": "2026.12.30",
       "category": "MATERIAL",
       "excerpt": "Architecture studio Wadhal and interior designer Max Radford have transformed The Stepwell House in Stoke Newington for an art collector, introducing a sculptural outdoor…",
-      "tags": []
-    },
-    {
-      "id": "dezeen-6bdf737de5c1",
-      "title": "The 10 most significant US buildings of 2026",
-      "source": "Dezeen",
-      "sourceUrl": "https://www.dezeen.com/feed/",
-      "url": "https://www.dezeen.com/2026/12/30/most-significant-us-buildings-2026-review/",
-      "publishedAt": "2026-12-30T10:15:00.000Z",
-      "date": "2026.12.30",
-      "category": "ESSAY",
-      "excerpt": "Continuing Dezeen's review of 2026, we look at 10 completed architecture projects in the United States that garnered the most attention, for better or worse.",
       "tags": []
     },
     {
